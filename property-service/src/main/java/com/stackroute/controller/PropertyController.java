@@ -1,7 +1,7 @@
 package com.stackroute.controller;
 
-import com.stackroute.Exception.BusinessException;
-import com.stackroute.Exception.ControllerException;
+import com.stackroute.Exception.PropertyAlreadyExistsException;
+import com.stackroute.Exception.PropertyNotFoundException;
 import com.stackroute.model.Property;
 import com.stackroute.service.PropertyServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,80 +16,91 @@ import java.util.Set;
 @RestController
 @RequestMapping("/api/v2")
 public class PropertyController {
-@Autowired
+    @Autowired
     PropertyServiceImpl propertyservice;
 
-@PostMapping ("/add")
-    public ResponseEntity<?> addProperty(@RequestBody Property property){
-   try {
-       Property foundProperty = propertyservice.addProperty(property);
-       return new ResponseEntity<>(foundProperty, HttpStatus.OK);
-   }catch (BusinessException e) {
-       ControllerException ce = new ControllerException(e.getErrorCode(),e.getErrorMessage());
-       return new ResponseEntity<ControllerException>(ce, HttpStatus.BAD_REQUEST);
-   }catch (Exception e) {
-       ControllerException ce = new ControllerException("615","Something went wrong in controller");
-       return new ResponseEntity<ControllerException>(ce, HttpStatus.BAD_REQUEST);
-   }
+    @PostMapping("/add")
+    public ResponseEntity<?> addProperty(@RequestBody Property property) {
+        try {
+            Property foundProperty = propertyservice.addProperty(property);
+            return new ResponseEntity<>(foundProperty, HttpStatus.OK);
+        } catch (PropertyAlreadyExistsException e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        } catch (Exception e) {
+            return new ResponseEntity<>("Internal server error", HttpStatus.INTERNAL_SERVER_ERROR);
+        }
 
 
-}
+    }
+
     @GetMapping("/findAll")
-    public ResponseEntity<HashSet<Property>>getAllPropertyDetails(){
+    public ResponseEntity<?> getAllPropertyDetails() {
 
-    //return propertyservice.findAllPropertDetails();
+        //return propertyservice.findAllPropertDetails();
 
-     Set<Property> listOfAll= propertyservice.findAllPropertDetails();
-     return new ResponseEntity<HashSet<Property>>((HashSet<Property>) listOfAll,HttpStatus.OK);
+        Set<Property> listOfAll = null;
+        try {
+            listOfAll = propertyservice.findAllPropertDetails();
+        } catch (PropertyNotFoundException e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
+        return new ResponseEntity<HashSet<Property>>((HashSet<Property>) listOfAll, HttpStatus.OK);
     }
 
     @GetMapping("/findbyid/{id}")
-    public ResponseEntity<?> getPropertyDetailById(@PathVariable String id){
-    try {
-        Property propertyById = propertyservice.findPropertyById(id);
-        if (propertyById != null)
-            return new ResponseEntity<>(propertyById, HttpStatus.OK);
-        else
-           return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-    } catch(BusinessException e) {
-        ControllerException ce = new ControllerException(e.getErrorCode(),e.getErrorMessage());
-        return new ResponseEntity<ControllerException>(ce, HttpStatus.BAD_REQUEST);
-    }catch (Exception e) {
-        ControllerException ce = new ControllerException("616","Something went wrong in controller");
-        return new ResponseEntity<ControllerException>(ce, HttpStatus.BAD_REQUEST);
-    }
+    public ResponseEntity<?> getPropertyDetailById(@PathVariable String id) {
+        try {
+            Property propertyById = propertyservice.findPropertyById(id);
+            if (propertyById != null)
+                return new ResponseEntity<>(propertyById, HttpStatus.OK);
+            else
+                return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }catch (PropertyNotFoundException e){
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.NO_CONTENT);
+        }
+        catch (Exception e) {
+            return new ResponseEntity<>("Internal Server Error", HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
-      @DeleteMapping("/delete")
-      public void deleteProperty(){
+    @DeleteMapping("/delete")
+    public void deleteProperty() {
         propertyservice.deleteAllData();
 
     }
 
-      @DeleteMapping("/deletebyid/{id}")
-     public ResponseEntity<?> deletePropertyById(@PathVariable String id){
-    try{
-          propertyservice.deleteById(id);
-          return new ResponseEntity<>(HttpStatus.OK);
-          }catch(Exception e){
-        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    @DeleteMapping("/deletebyid/{id}")
+    public ResponseEntity<?> deletePropertyById(@PathVariable String id) {
+        try {
+            propertyservice.deleteById(id);
+            return new ResponseEntity<>(HttpStatus.OK);
+        } catch (PropertyNotFoundException e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
     }
 
-      }
+    @PutMapping("/update")
+    public ResponseEntity<?> updateProperty(@RequestBody Property property) {
 
-      @PutMapping("/update")
-    public ResponseEntity<?> updateProperty(@RequestBody Property property){
+        propertyservice.updateProperty(property);
+        return new ResponseEntity<>(property, HttpStatus.OK);
 
-          propertyservice.updateProperty(property)
-;       return new ResponseEntity<>(property,HttpStatus.OK);
+    }
 
-      }
+    @GetMapping("/location")
+    public ResponseEntity<?> searchByLocation(@PathVariable String location) {
 
-      @GetMapping("/location")
-      public List<Property> searchByLocation(@PathVariable String location){
-
-          propertyservice.searchByLocation(location);
-          return null;
-     }
+        try {
+          List<Property> propertyList=  propertyservice.searchByLocation(location);
+          return new ResponseEntity<>(propertyList,HttpStatus.OK);
+        } catch (PropertyNotFoundException e) {
+            return new ResponseEntity<>(e.getMessage(),HttpStatus.BAD_REQUEST);
+        }catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
 
 }
