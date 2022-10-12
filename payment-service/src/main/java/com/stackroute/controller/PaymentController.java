@@ -36,8 +36,8 @@ public class PaymentController {
         return paymentService.getPayment(id);
     }
 
-    @PutMapping("/{id}")
-    public  Optional<Payment> updateOrder(@RequestBody String status, @PathVariable("id") int id) {
+    @PutMapping("/{id}/{status}")
+    public  Optional<Payment> updateOrder(@PathVariable String status, @PathVariable("id") int id) {
         return paymentService.updatePayment(id, status);
     }
 
