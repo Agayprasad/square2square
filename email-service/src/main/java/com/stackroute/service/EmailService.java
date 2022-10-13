@@ -1,0 +1,94 @@
+package com.stackroute.service;
+
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+
+import javax.mail.MessagingException;
+import javax.mail.internet.MimeMessage;
+
+import com.stackroute.dto.BookingEmail;
+import com.stackroute.dto.MailResponse;
+import com.stackroute.dto.SlotEmail;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.stereotype.Service;
+import org.springframework.ui.Model;
+import org.springframework.ui.freemarker.FreeMarkerTemplateUtils;
+
+
+
+import freemarker.template.Configuration;
+import freemarker.template.Template;
+import freemarker.template.TemplateException;
+
+@Service
+public class EmailService {
+
+    @Autowired
+    private JavaMailSender sender;
+
+    @Autowired
+    private Configuration config;
+
+    public MailResponse sendBookingEmail(Model model, BookingEmail request)
+    {
+        MailResponse response = new MailResponse();
+        MimeMessage message = sender.createMimeMessage();
+        try {
+            // set mediaType
+            MimeMessageHelper helper = new MimeMessageHelper(message, MimeMessageHelper.MULTIPART_MODE_MIXED_RELATED,
+                    StandardCharsets.UTF_8.name());
+
+            Template t = config.getTemplate("booking-email-template.ftl");
+            String html = FreeMarkerTemplateUtils.processTemplateIntoString(t, model);
+
+            //helper.setTo(request.getTo());
+            helper.setTo(new String[]{request.getCustomerEmailId(), request.getOwnerEmailId()});
+            helper.setText(html, true);
+            helper.setSubject("Booking Details"); //request.getSubject()
+            helper.setFrom("square2squarenotify@gmail.com"); //request.getFrom()
+
+            sender.send(message);
+            response.setMessage("mail send to : " + request.getCustomerEmailId() +" "+ request.getOwnerEmailId());
+            response.setStatus(Boolean.TRUE);
+
+
+        } catch (MessagingException | IOException | TemplateException e) {
+            response.setMessage("Mail Sending failure : "+e.getMessage());
+            response.setStatus(Boolean.FALSE);
+        }
+
+        return response;
+    }
+
+    public MailResponse sendSlotEmail(Model model, SlotEmail request)
+    {
+        MailResponse response = new MailResponse();
+        MimeMessage message = sender.createMimeMessage();
+        try {
+            // set mediaType
+            MimeMessageHelper helper = new MimeMessageHelper(message, MimeMessageHelper.MULTIPART_MODE_MIXED_RELATED,
+                    StandardCharsets.UTF_8.name());
+
+            Template t = config.getTemplate("slot-email-template.ftl");
+            String html = FreeMarkerTemplateUtils.processTemplateIntoString(t, model);
+
+            helper.setTo(new String[]{request.getCustomerEmailId(), request.getOwnerEmailId()});
+            helper.setText(html, true);
+            helper.setSubject("Slot Details"); //request.getSubject()
+            helper.setFrom("square2squarenotify@gmail.com"); //request.getFrom()
+
+            sender.send(message);
+            response.setMessage("mail send to : " + request.getCustomerEmailId() +" "+ request.getOwnerEmailId());
+            response.setStatus(Boolean.TRUE);
+        }
+        catch (MessagingException | IOException | TemplateException e) {
+            response.setMessage("Mail Sending failure : "+e.getMessage());
+            response.setStatus(Boolean.FALSE);
+        }
+        return response;
+    }
+}
