@@ -42,6 +42,7 @@
               <b>${email.level}</b>
               <b>${email.areaDetails}</b>
               <b>${email.area}</b>
+              <b>${email.areaType}</b>
               <b>${email.status}</b>
               <b>${email.paymentTransactionId}</b>
               <b>${email.amountPaid}</b>

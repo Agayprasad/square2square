@@ -1,8 +1,5 @@
 package com.stackroute;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import com.stackroute.dto.BookingEmail;
 import com.stackroute.dto.MailResponse;
 import com.stackroute.dto.SlotEmail;
