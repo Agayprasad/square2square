@@ -22,8 +22,13 @@ public class BookingEmail {
     private String buildingName;
     private Float price;
     private Address address;
+    private Propertytype propertytype;
+    private AreaDetails areaDetails;
+    private AreaType areaType;
+    private Status status;
 
-    private enum propertytype {
+
+    private enum Propertytype {
         Plot,
         Apartment,
         Flats,
@@ -32,7 +37,7 @@ public class BookingEmail {
 
     private Integer level;
 
-    private enum areaDetails {
+    private enum AreaDetails {
         Sq_ft,
         Sq_Yd,
         Sq_mt,
@@ -41,14 +46,14 @@ public class BookingEmail {
 
     private Double area;
 
-    private enum areaType {
+    private enum AreaType {
         Built_up,
         saleable,
         carpet,
         plot
     };
 
-    private enum status {
+    private enum Status {
         Booked,
         Available,
         Sold
