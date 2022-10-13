@@ -50,7 +50,7 @@ public class SlotController {
         }
         catch(SlotNotFoundException e) {
             log.info(e.getMessage());
-            return new ResponseEntity<String>("Slot Booked Successfully", HttpStatus.OK);
+            return new ResponseEntity<String>("Error occured during slot booking", HttpStatus.BAD_REQUEST);
         }
     }
 
@@ -94,7 +94,8 @@ public class SlotController {
             return new ResponseEntity<String>("Cancelled booked slot", HttpStatus.OK);
         }
         catch(SlotNotFoundException e) {
-            throw new SlotNotFoundException("Error occured due to invalid data");
+            log.info(e.getMessage());
+            return new ResponseEntity<String>("Unable to cancel the booked slot", HttpStatus.BAD_REQUEST);
         }
     }
 

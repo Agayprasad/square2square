@@ -83,7 +83,7 @@ public class SlotServiceImpl implements SlotService {
 
 	@Override
 	public void cancelBookedSlot(String slotId) throws SlotNotFoundException{
-		try {
+
 			SlotDetails slotDetails = slotRepository.findById(slotId).get();
 			if(slotDetails != null && slotDetails.getSlotStatus() == SlotStatus.BOOKED) {
 				slotDetails.setSlotStatus(SlotStatus.CANCELLED);
@@ -91,11 +91,7 @@ public class SlotServiceImpl implements SlotService {
 				log.info("Booked slot for the property visit has been cancelled successfully");
 			}
 			else
-				throw new SlotNotFoundException("Slot details not found");
-		}
-		catch(IllegalArgumentException e) {
-			throw new SlotNotFoundException("Entered slot Id does not exist");
-		}
+				throw new SlotNotFoundException("Slot details not found or Error occured due to invalid data");
 	}
 
 	@Override
