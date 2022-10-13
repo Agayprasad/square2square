@@ -17,7 +17,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @Id
 private String offerId;
     private String offerType;
-    private String validity;
+    private int validity;
     private String offerImages;
     private String couponCode;
     private String termsAndConditions;
