@@ -1,7 +1,6 @@
 package com.stackroute.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.stackroute.exception.InvalidSlotDetailsException;
 import com.stackroute.exception.SlotNotFoundException;
 import com.stackroute.model.SlotDetails;
@@ -29,12 +28,12 @@ public class SlotController {
     public ResponseEntity<String> createSlot(@RequestBody SlotDetails slotDetails) throws JsonProcessingException, InvalidSlotDetailsException {
        try {
            slotServiceImpl.createSlot(slotDetails);
-           log.info(new ObjectMapper().writeValueAsString(slotDetails));
            log.info("Successfully created slot for the property visit");
            return new ResponseEntity<String>("Slot Created Successfully", HttpStatus.OK);
        }
        catch (InvalidSlotDetailsException e) {
-           throw new InvalidSlotDetailsException("Invalid Slot Details");
+           log.info(e.getMessage());
+           return new ResponseEntity<String>("Error Occured during slot creation", HttpStatus.BAD_REQUEST);
        }
 
     }
@@ -50,18 +49,18 @@ public class SlotController {
             return new ResponseEntity<String>("Slot Booked Successfully", HttpStatus.OK);
         }
         catch(SlotNotFoundException e) {
-            throw new SlotNotFoundException("Error occured due to invalid data or check the slot status before booking");
+            log.info(e.getMessage());
+            return new ResponseEntity<String>("Slot Booked Successfully", HttpStatus.OK);
         }
     }
 
     /*
      *This API is to view all the available slots to visit for the given property
      */
-    @GetMapping("/availableSlots/{buildingName}")
-    public ResponseEntity<List<SlotDetails>> getAllAvailableSlots(@PathVariable String buildingName) throws SlotNotFoundException {
+    @GetMapping("/availableSlots/{propertyId}")
+    public ResponseEntity<List<SlotDetails>> getAllAvailableSlots(@PathVariable String propertyId) {
 
-        List<SlotDetails> bookedSlots = slotServiceImpl.getAvailableSlot(buildingName);
-
+        List<SlotDetails> bookedSlots = slotServiceImpl.getAllAvailableSlot(propertyId);
         return new ResponseEntity<List<SlotDetails>>(bookedSlots, HttpStatus.OK);
     }
 
@@ -73,6 +72,42 @@ public class SlotController {
 
         List<SlotDetails> slotDetails =  slotServiceImpl.getAllBookedSlotsByCustomer(customerEmailId);
         return new ResponseEntity<List<SlotDetails>>(slotDetails, HttpStatus.OK);
+    }
+
+    /*
+     *Property Owner can view all the booked slots for their property
+     */
+    @GetMapping("/{propertyId}")
+    public ResponseEntity<List<SlotDetails>> getAllBookedSlotsForProperty(@PathVariable String propertyId) {
+        List<SlotDetails> slotDetails =  slotServiceImpl.getAllBookedSlotsForProperty(propertyId);
+        return new ResponseEntity<List<SlotDetails>>(slotDetails, HttpStatus.OK);
+    }
+
+    /*
+     *This API is used for cancelling the booked slot to visit the property
+     */
+    @PutMapping("/cancel/{slotId}")
+    public ResponseEntity<String> cancelBookedSlot(@PathVariable String slotId) throws SlotNotFoundException {
+        try {
+            slotServiceImpl.cancelBookedSlot(slotId);
+            log.info("Successfully cancelled the booked slot for the property visit");
+            return new ResponseEntity<String>("Cancelled booked slot", HttpStatus.OK);
+        }
+        catch(SlotNotFoundException e) {
+            throw new SlotNotFoundException("Error occured due to invalid data");
+        }
+    }
+
+    /*
+    *This API is use to delete the unwanted slots
+     */
+    @DeleteMapping("/{SlotId}")
+    public ResponseEntity<HttpStatus> deleteSlot(@PathVariable String SlotId) {
+
+        if(slotServiceImpl.deleteSlot(SlotId))
+            return new ResponseEntity("Slot Deleted", HttpStatus.OK);
+        else
+            return new ResponseEntity("Slot Not Found", HttpStatus.BAD_REQUEST);
     }
 
 }
