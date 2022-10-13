@@ -12,6 +12,8 @@ public interface OfferService {
     Offer findOfferByID(String id);
     public void deleteOffer(String id);
 
+    public void updatsOffer(Offer offer);
+
 }
 
 
