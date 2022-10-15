@@ -10,9 +10,11 @@ public interface SlotService {
 	
 	 void createSlot(SlotDetails slotDetails) throws InvalidSlotDetailsException;
 	 void bookSlot(String slotId, String customerEmailId) throws SlotNotFoundException;
-	 List<SlotDetails> getAvailableSlot(String buildingName) throws SlotNotFoundException;
-	 List<SlotDetails> getAllBookedSlotsByCustomer(String customerEmailId);
+	 List<SlotDetails> getAllAvailableSlot(String propertyId);
 	 List<SlotDetails> getAllSlots();
-
+	 List<SlotDetails> getAllBookedSlotsByCustomer(String customerEmailId);
+	 List<SlotDetails> getAllBookedSlotsForProperty(String propertyId);
+	 void cancelBookedSlot(String slotId) throws SlotNotFoundException;
+	 boolean deleteSlot(String slotId);
 
 }
