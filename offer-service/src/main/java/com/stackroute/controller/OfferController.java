@@ -39,6 +39,13 @@ public class OfferController {
         offerServiceImp.deleteOffer(id);
     }
 
+
+    @PutMapping("/update/")
+    public void updateoffers(@RequestBody Offer offer)
+            { offerServiceImp.updatsOffer(offer);
+
+    }
+
 }
 
 

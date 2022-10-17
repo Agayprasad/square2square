@@ -6,6 +6,8 @@ import com.stackroute.userservice.model.AuthRequest;
 import com.stackroute.userservice.model.User;
 import com.stackroute.userservice.service.UserServiceImpl;
 import com.stackroute.userservice.util.JwtUtil;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
@@ -53,22 +55,30 @@ public class UserController {
     }
 
     @GetMapping("/")
+    @Operation(summary = "Welcome user", description = "Welcome page")
+    @SecurityRequirement(name = "Bearer Authentication")
     public String welcome() {
         return "Welcome to Square2Square !!";
     }
 
     @GetMapping("/viewBuyerDetails")
+    @Operation(summary = "View Buyer Details", description = "Buyer details")
+    @SecurityRequirement(name = "Bearer Authentication")
     public ResponseEntity viewBuyerDetails(@RequestParam String emailId) throws  UserNotFoundException {
             User user = userService.viewBuyerDetails(emailId);
             return new ResponseEntity(user,HttpStatus.OK);
     }
 
     @GetMapping("/get")
+    @Operation(summary = "All user", description = "All User")
+    @SecurityRequirement(name = "Bearer Authentication")
     public List<User> getAllUser(){
         return userService.getAllUsers();
     }
 
     @PutMapping("/editProfile")
+    @Operation(summary = "Edit user details", description = "Edit profile")
+    @SecurityRequirement(name = "Bearer Authentication")
     public ResponseEntity editProfile(@RequestBody User user) throws UserNotFoundException {
         userService.editProfile(user);
         return new ResponseEntity(environment.getProperty("USER_DETAILS_UPDATED"),HttpStatus.CREATED);

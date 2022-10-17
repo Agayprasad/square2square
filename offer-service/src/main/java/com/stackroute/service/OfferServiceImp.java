@@ -36,11 +36,15 @@ public class OfferServiceImp  implements OfferService {
     }
 
     @Override
-    public void deleteOffer(String id) { offerRepository.deleteById(id);
+    public void deleteOffer(String id) {
+        offerRepository.deleteById(id);
 
 
     }
 
-}
+    @Override
+    public void updatsOffer(Offer offer) { offerRepository.save(offer);
 
+    }
+}
 

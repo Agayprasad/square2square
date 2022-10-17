@@ -1,15 +1,18 @@
 package com.stackroute.service;
+import com.stackroute.exception.PropertyException;
 import com.stackroute.model.BookProperty;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface BookingService {
 
-    Optional<BookProperty> bookProperty(String id, BookProperty bookProperty);
-//    BookProperty findBookProperty(String propertyId);
-    Optional<BookProperty> findPropertyById(String id);
-//    List<BookProperty> findAll();
-    void deleteBookPropertyById (String propertyId);
+    Optional<BookProperty> bookProperty(String id, BookProperty bookProperty) throws PropertyException;
+    //    BookProperty findBookProperty(String propertyId);
+    Optional<BookProperty> findPropertyById(String id) throws PropertyException;
+    //    List<BookProperty> findAll();
+    void deleteBookPropertyById (String propertyId) throws PropertyException;
 
-    Optional<BookProperty> findBookingByEmailId(String ownerEmailId);
+    List<BookProperty> findBookingByEmailId(String ownerEmailId);
+    List<BookProperty> findBookPropertyByCustomer(String customerEmailId) throws PropertyException;
 }
