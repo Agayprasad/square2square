@@ -52,8 +52,7 @@ public class PropertyServiceImpl implements PropertyService {
             throw new PropertyNotFoundException("Property you are looking for is not present");
 
 
-        //else
-        //return null;
+
     }
 
     @Override
@@ -82,6 +81,8 @@ public class PropertyServiceImpl implements PropertyService {
         propertyrepo.save(property);
 
     }
+
+
 
 
     @Override
