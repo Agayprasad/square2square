@@ -19,6 +19,13 @@ public class PropertyController {
     @Autowired
     PropertyServiceImpl propertyservice;
 
+    /*
+    HTTP METHOD-POST
+    API ENDPOINT- api/v2/add
+    Request Body
+    Response code-200 OK,400 BadRequest
+     */
+
     @PostMapping("/add")
     public ResponseEntity<?> addProperty(@RequestBody Property property) {
         try {
@@ -33,6 +40,12 @@ public class PropertyController {
 
     }
 
+    /*
+    HTTP METHOD-GET
+    API ENDPOINT- api/v2/findAll
+    Response code-200 OK,400 BadRequest
+     */
+
     @GetMapping("/findAll")
     public ResponseEntity<?> getAllPropertyDetails() {
 
@@ -46,6 +59,13 @@ public class PropertyController {
         }
         return new ResponseEntity<HashSet<Property>>((HashSet<Property>) listOfAll, HttpStatus.OK);
     }
+
+     /*
+    HTTP METHOD-GET
+    API ENDPOINT- api/v2/findbyid
+    Path Variable
+    Response code-200 OK,400 BadRequest,204 NoContent
+     */
 
     @GetMapping("/findbyid/{id}")
     public ResponseEntity<?> getPropertyDetailById(@PathVariable String id) {
@@ -62,12 +82,23 @@ public class PropertyController {
             return new ResponseEntity<>("Internal Server Error", HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+     /*
+    HTTP METHOD-DELETE
+    API ENDPOINT- api/v2/delete
+    Response code-200 OK,400 BadRequest
+     */
 
     @DeleteMapping("/delete")
     public void deleteProperty() {
         propertyservice.deleteAllData();
 
     }
+     /*
+    HTTP METHOD-DELETE
+    API ENDPOINT- api/v2/deletebyid
+    Path Variable
+    Response code-200 OK,400 BadRequest
+     */
 
     @DeleteMapping("/deletebyid/{id}")
     public ResponseEntity<?> deletePropertyById(@PathVariable String id) {
@@ -82,6 +113,12 @@ public class PropertyController {
 
     }
 
+    /*
+   HTTP METHOD-PUT
+   API ENDPOINT- api/v2/update
+   Request Body
+   Response code-200 OK,400 BadRequest
+    */
     @PutMapping("/update")
     public ResponseEntity<?> updateProperty(@RequestBody Property property) {
 
@@ -90,7 +127,14 @@ public class PropertyController {
 
     }
 
-    @GetMapping("/location")
+     /*
+    HTTP METHOD-GET
+    API ENDPOINT- api/v2/location
+    Path Variable
+    Response code-200 OK,400 BadRequest
+     */
+
+    @GetMapping("/{location}")
     public ResponseEntity<?> searchByLocation(@PathVariable String location) {
 
         try {
