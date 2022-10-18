@@ -1,13 +1,9 @@
 package com.stackroute.service;
 
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.Map;
-
 import javax.mail.MessagingException;
 import javax.mail.internet.MimeMessage;
-
 import com.stackroute.dto.BookingEmail;
 import com.stackroute.dto.MailResponse;
 import com.stackroute.dto.SlotEmail;
@@ -17,9 +13,6 @@ import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 import org.springframework.ui.freemarker.FreeMarkerTemplateUtils;
-
-
-
 import freemarker.template.Configuration;
 import freemarker.template.Template;
 import freemarker.template.TemplateException;
@@ -56,8 +49,10 @@ public class EmailService {
             response.setStatus(Boolean.TRUE);
 
 
-        } catch (MessagingException | IOException | TemplateException e) {
-            response.setMessage("Mail Sending failure : "+e.getMessage());
+        }
+        catch (MessagingException | IOException | TemplateException e)
+        {
+            response.setMessage("Mail Sending failure : "+ "Required data is missing");
             response.setStatus(Boolean.FALSE);
         }
 
@@ -85,8 +80,9 @@ public class EmailService {
             response.setMessage("mail send to : " + request.getCustomerEmailId() +" "+ request.getOwnerEmailId());
             response.setStatus(Boolean.TRUE);
         }
-        catch (MessagingException | IOException | TemplateException e) {
-            response.setMessage("Mail Sending failure : "+e.getMessage());
+        catch (MessagingException  | IOException | TemplateException e)
+        {
+            response.setMessage("Mail Sending failure : "+ "Required data is missing"); //e.getMessage()
             response.setStatus(Boolean.FALSE);
         }
         return response;
