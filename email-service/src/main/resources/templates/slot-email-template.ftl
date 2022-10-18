@@ -19,35 +19,27 @@
                         </div>
 
                         <div style="font-size: 24px; color: #000000;">
-                            <br> Slot Details<b>Update<br>
-                            <br> <br>
+                            <br> Slot Details Update<br>
+                            <br>
                             <b>Owner Email Id:</b>
-                            <b>${email.ownerEmailId}</b>
+                            <b>${email.ownerEmailId}</b><br>
                             <b>Customer Email Id:</b>
-                            <b>${email.customerEmailId}</b>
+                            <b>${email.customerEmailId}</b><br>
                             <b>Slot Id:</b>
-                            <b>${email.slotId}</b>
-                            <b>Date and Time:</b>
-                            <b>${email.dateAndTime}</b>
-                            <b>Time Slot:</b>
-                            <b>${email.timeSlot}</b>
+                            <b>${email.slotId}</b><br>
                             <b>Property Id:</b>
-                            <b>${email.propertyId}</b>
-                            <b>Property Number:</b>
-                            <b>${email.address.propertyNumber}</b>
-                            <b>City:</b>
-                            <b>${email.address.city}</b>
-                            <b>Locality:</b>
-                            <b>${email.address.locality}</b>
-                            <b>State:</b>
-                            <b>${email.address.state}</b>
-                            <b>Pincode:</b>
-                            <b>${email.address.pincode}</b>
+                            <b>${email.propertyId}</b><br>
+                            <b>Date:</b>
+                            <b>${email.date}</b><br>
+                            <b>Time Slot:</b>
+                            <b>${email.startTime}</b>
+                            <b> - </b>
+                            <b>${email.endTime}</b><br>
+                            <b>Property Address:</b>
+                            <b>${email.address}</b>
                             <br>
                         </div>
-                        <div>
 
-                        </div>
                     </td>
                 </tr>
             </table> <br> <br></td>

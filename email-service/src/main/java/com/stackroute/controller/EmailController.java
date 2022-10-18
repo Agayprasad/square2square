@@ -28,8 +28,8 @@ public class EmailController {
     }
 
     @PostMapping("/sendingslotemail")
-    public MailResponse sendSlotEmail(Model model,@Valid @RequestBody SlotEmail slotEmail) {
-        model.addAttribute("email",slotEmail);
-        return service.sendSlotEmail( model, slotEmail);
+    public MailResponse sendSlotEmail(@Valid @RequestBody SlotEmail slotEmail) {
+
+        return service.sendSlotEmail(slotEmail);
     }
 }

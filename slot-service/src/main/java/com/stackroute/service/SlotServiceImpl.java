@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.stackroute.config.Producer;
 import com.stackroute.exception.InvalidSlotDetailsException;
 import com.stackroute.exception.SlotNotFoundException;
 import com.stackroute.model.SlotStatus;
@@ -20,6 +21,9 @@ public class SlotServiceImpl implements SlotService {
 	
 	@Autowired
 	private SlotRepository slotRepository;
+
+	@Autowired
+	Producer producer;
 
 	@Override
 	public void createSlot(SlotDetails slotDetails) throws InvalidSlotDetailsException {
@@ -42,6 +46,8 @@ public class SlotServiceImpl implements SlotService {
 				slotDetails.setCustomerEmailId(customerEmailId);
 				slotRepository.save(slotDetails);
 				log.info("Slot booked Successfully for the property visit");
+				producer.sendMessageToRabbitMq(slotDetails);
+				log.info("Sending message to rabbitmq...");
 			}
 			else
 				throw new SlotNotFoundException("Slot details not found or Error occured due to invalid data or check the slot status before booking");
