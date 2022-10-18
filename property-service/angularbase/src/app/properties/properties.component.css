@@ -7,6 +7,7 @@
   .properties{
     width: 90%;
     margin-inline-start: 8%;
+    margin-top: 30px;
     /* margin-inline-end: %; */
   }
   .property-list{
@@ -14,7 +15,7 @@
   }
   .example-card {
     max-width: 200px;
-    max-height: 350px;
+    height: 320px;
     float: left;
     justify-content: space-between;
     margin-left: 15px;
@@ -27,4 +28,27 @@
     background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
     background-size: cover;
   }
-  
+ 
+  .buttons{
+    position: absolute;
+    bottom: 20px;
+    right: 15px;
+  }
+
+  p{
+    overflow: hidden;
+   text-overflow: ellipsis;
+   display: -webkit-box;
+   -webkit-line-clamp: 3; /* number of lines to show */
+           line-clamp: 3; 
+   -webkit-box-orient: vertical;
+  }
+
+  .address{
+    overflow: hidden;
+   text-overflow: ellipsis;
+   display: -webkit-box;
+   -webkit-line-clamp: 1; /* number of lines to show */
+           line-clamp: 1; 
+   -webkit-box-orient: vertical;
+  }

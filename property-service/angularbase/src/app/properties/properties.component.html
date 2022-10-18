@@ -12,21 +12,21 @@
         </mat-toolbar>          
     </div>
     <div class="properties">
-        <div *ngFor="let i of [1,3,3,2,1,2,32]">
+        <div *ngFor="let property of allProperties">
             <mat-card class="example-card">
                 <mat-card-header>
-                  <mat-card-title>Shiba Inu</mat-card-title>
-                  <mat-card-subtitle>Dog Breed</mat-card-subtitle>
+                  <mat-card-title>{{property.buildingName}}</mat-card-title>
+                  <mat-card-subtitle class="address">{{property.address.locality}}, {{property.address.city}}</mat-card-subtitle>
                 </mat-card-header>
-                <img mat-card-image src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="Photo of a Shiba Inu">
+                <img mat-card-image src="{{property.propertyImages[0]}}" alt="Photo of a Shiba Inu">
                 <mat-card-content>
                   <p>
-                    The Shiba Inu is the smallest of the six original.
+                    The Shiba Inu is the smallest of the six original.lsnd sd sd snd sdknsd skdnks dasd asd  asdnas dkas dnasd kas dkas dasd a dkas d asdakjd sdkj
                   </p>
                 </mat-card-content>
-                <mat-card-actions>
-                  <button mat-button>LIKE</button>
-                  <button mat-button>SHARE</button>
+                <mat-card-actions class="buttons">
+                  <button mat-button *ngIf="property.status!='available'">{{property.status}}</button>
+                  <button mat-button *ngIf="property.status=='available'" (click)="makePayment(property)">BOOK</button>
                 </mat-card-actions>
             </mat-card>    
         </div>            
