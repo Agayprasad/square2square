@@ -1,14 +1,17 @@
 package com.stackroute.service;
 
+import com.stackroute.exception.PropertyException;
 import com.stackroute.model.Status;
 import com.stackroute.repository.BookingRepo;
 import com.stackroute.model.BookProperty;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.data.mongodb.core.MongoOperations;
 //import com.stackroute.model.Status;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -20,27 +23,35 @@ public class BookingServiceImpl implements BookingService {
     @Autowired
     private MongoOperations mongoOperation;
 
+    @Autowired
+    private MongoTemplate mongoTemplate;
+
     @Override
-    public Optional<BookProperty> bookProperty(String id, BookProperty bookProperty) {
+    public Optional<BookProperty> bookProperty(String id, BookProperty bookProperty) throws PropertyException {
+
         Query query = new Query();
         BookProperty book = mongoOperation
                 .findOne(query.addCriteria(Criteria.where("_id")
-                .is(id)),BookProperty.class);
-        if (bookProperty.getAmountPaid()< book.getPropertyValue()){
-            book.setCustomerEmailId(bookProperty.getCustomerEmailId());
-            book.setAmountPaid(bookProperty.getAmountPaid());
-            book.setStatus(Status.Booked);
-            mongoOperation.save(book);
+                        .is(id)), BookProperty.class);
+        if (book != null) {
+            if (bookProperty.getAmountPaid() < book.getPropertyValue()) {
+                book.setCustomerEmailId(bookProperty.getCustomerEmailId());
+                book.setAmountPaid(bookProperty.getAmountPaid());
+                book.setStatus(Status.Booked);
+                mongoOperation.save(book);
+            } else if (bookProperty.getAmountPaid() == book.getPropertyValue()) {
+                book.setCustomerEmailId(bookProperty.getCustomerEmailId());
+                book.setAmountPaid(bookProperty.getAmountPaid());
+                book.setStatus(Status.Paid);
+                mongoOperation.save(book);
+            }
+            return repo.findById(id);
+        }else {
+            throw new PropertyException("Property not found");
         }
-        else if (bookProperty.getAmountPaid() == book.getPropertyValue()){
-            book.setCustomerEmailId(bookProperty.getCustomerEmailId());
-            book.setAmountPaid(bookProperty.getAmountPaid());
-            book.setStatus(Status.Paid);
-            mongoOperation.save(book);
-        }
-        return repo.findById(id);
+
     }
-//
+    //
 //    @Override
 //    public BookProperty findBookProperty(String propertyId) {
 ////        return BookingRepo.findBookProperty(propertyId);
@@ -48,29 +59,51 @@ public class BookingServiceImpl implements BookingService {
 //    }
 //
     @Override
-    public Optional<BookProperty> findPropertyById(String id) {
+    public Optional<BookProperty> findPropertyById(String id) throws PropertyException {
 
-        return repo.findById(id);
+        Optional<BookProperty> book = repo.findById(id);
+        if (book.isPresent()){
+            return book;
+        }else {
+            throw new PropertyException("Property No Found");
+        }
     }
 
     @Override
-    public void deleteBookPropertyById(String propertyId) {
+    public void deleteBookPropertyById(String propertyId) throws PropertyException {
         Query query = new Query();
         BookProperty book = mongoOperation
                 .findOne(query.addCriteria(Criteria.where("_id")
                         .is(propertyId)),BookProperty.class);
-        book.setStatus(Status.Canceled);
-        book.setAmountPaid(0.0);
-        mongoOperation.save(book);
+        if (book!=null) {
+            book.setStatus(Status.Canceled);
+            book.setAmountPaid(0.0);
+            mongoOperation.save(book);
+        }
+        else {
+            throw new PropertyException("Property Does not exist");
+        }
     }
 
     @Override
-    public Optional<BookProperty> findBookingByEmailId(String ownerEmailId) {
+    public List<BookProperty> findBookingByEmailId(String ownerEmailId) {
         Query query = new Query();
-        BookProperty book = mongoOperation
-                .findOne(query.addCriteria(Criteria.where("ownerEmailId")
-                        .is(ownerEmailId)),BookProperty.class);
-        return Optional.ofNullable(book);
+        query.addCriteria(Criteria.where("ownerEmailId").is(ownerEmailId));
+        List<BookProperty> ownerproperties = mongoTemplate.find(query, BookProperty.class);;
+
+        return ownerproperties;
+    }
+
+    @Override
+    public List<BookProperty> findBookPropertyByCustomer(String customerEmailId) throws PropertyException {
+        Query query = new Query();
+        query.addCriteria(Criteria.where("customerEmailId").is(customerEmailId));
+        List<BookProperty> customerproperties = mongoTemplate.find(query, BookProperty.class);
+        if (!customerproperties.isEmpty()){
+            return customerproperties;
+        }else {
+            throw new PropertyException("Enter a valid owner mail id");
+        }
     }
 //
 //    @Override

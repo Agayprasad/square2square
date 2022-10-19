@@ -15,6 +15,7 @@ import com.stackroute.model.Payment;
 
 
 @RestController
+@CrossOrigin
 @RequestMapping("/api/v5")
 public class PaymentController {
 
@@ -32,17 +33,17 @@ public class PaymentController {
     }
 
     @GetMapping("/{id}")
-    public Optional<Payment> getPayments(@PathVariable int id) {
+    public Optional<Payment> getPayments(@PathVariable String id) {
         return paymentService.getPayment(id);
     }
 
     @PutMapping("/{id}/{status}")
-    public  Optional<Payment> updateOrder(@PathVariable String status, @PathVariable("id") int id) {
+    public  Optional<Payment> updateOrder(@PathVariable String status, @PathVariable("id") String id) {
         return paymentService.updatePayment(id, status);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity deletepaymentmathod(@PathVariable int id) {
+    public ResponseEntity deletepaymentmathod(@PathVariable String id) {
         paymentService.deletePayment(id);
         return new ResponseEntity(HttpStatus.OK);
 
