@@ -1,35 +1,39 @@
 package com.stackroute.userservice.service;
 
-import com.stackroute.userservice.exception.UserAlreadyExists;
+import com.stackroute.userservice.exception.InvalidCredentialsException;
+import com.stackroute.userservice.exception.UserAlreadyExistsException;
 import com.stackroute.userservice.exception.UserNotFoundException;
+import com.stackroute.userservice.model.AuthRequest;
 import com.stackroute.userservice.model.User;
 import com.stackroute.userservice.repository.UserRepository;
+import com.stackroute.userservice.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @Transactional
-public class UserServiceImpl implements UserService{
+public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Autowired
     UserRepository userRepository;
 
-    @Override
-    public User addUser(User user) throws UserNotFoundException, UserAlreadyExists {
-        if(userRepository.findById(user.getEmailId()).isPresent())
-            throw new UserAlreadyExists("User Already Eists. Please Login");
-        if((user.getUserName() == null)
-                || (user.getEmailId() == null)
-                || (user.getPassword() == null)
-                || (user.getCity() == null)
-                || (user.getProfilePicture() == null)) {
-            throw new UserNotFoundException("User details not found");
-        }
 
+
+
+
+    @Override
+    public User addUser(User user) throws  UserAlreadyExistsException {
+        if(userRepository.findById(user.getEmailId()).isPresent())
+            throw new UserAlreadyExistsException("User Already Eists. Please Login");
         return userRepository.save(user);
     }
 
@@ -41,7 +45,6 @@ public class UserServiceImpl implements UserService{
     @Override
     public User viewBuyerDetails(String emailId) throws UserNotFoundException {
         User user = userRepository.findById(emailId).orElseThrow(()->new UserNotFoundException("User not found"));
-
         return user;
     }
 
@@ -61,5 +64,23 @@ public class UserServiceImpl implements UserService{
         return userRepository.save(theUser);
     }
 
+    @Override
+    public String loginUser(AuthRequest authRequest) throws InvalidCredentialsException {
+//        try{
+//            authenticationManager.authenticate(
+//                    new UsernamePasswordAuthenticationToken(authRequest.getEmailId(), authRequest.getPassword())
+//            );
+//        } catch (Exception e){
+//            throw new InvalidCredentialsException("Invalid Email Id or password");
+//        }
+//        return  jwtUtil.generateToken(authRequest.getEmailId());
+        return null;
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String emailId) throws UsernameNotFoundException {
+        User user = userRepository.findById(emailId).get();
+        return new org.springframework.security.core.userdetails.User(user.getEmailId(), user.getPassword(), new ArrayList<>());
+    }
 
 }
