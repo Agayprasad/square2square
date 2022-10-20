@@ -21,6 +21,12 @@ public class PaymentController {
 
     public PaymentService paymentService;
 
+    @GetMapping("/")
+    public String welcome(){
+
+        return "Welcome to Square 2 Square Application Payment Service ";
+    }
+
     @Autowired
     public PaymentController(PaymentService paymentService) {
         super();

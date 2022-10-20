@@ -1,12 +1,20 @@
 server:
-  port: 9090
+  port: 8084
 
 spring:
+  application:
+    name:PAYMENT-SERVICE
+#  datasource:
+#    driver-class-name: org.postgresql.Driver
+#    url: jdbc:postgresql://127.0.0.1:5432/square2square
+#    username: postgres
+#    password: Akili123
+
   datasource:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://127.0.0.1:5432/square2square
     username: postgres
-    password: Akili123
+    password: Redmi@765#
   jpa:
     show-sql: true
     hibernate:
