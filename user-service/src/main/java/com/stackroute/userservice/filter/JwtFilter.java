@@ -1,6 +1,6 @@
 package com.stackroute.userservice.filter;
 
-import com.stackroute.userservice.service.JwtUserDetailsService;
+import com.stackroute.userservice.service.UserServiceImpl;
 import com.stackroute.userservice.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -19,15 +19,13 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 public class JwtFilter extends OncePerRequestFilter {
 
     @Autowired
-    private JwtUserDetailsService service;
+    private UserServiceImpl service;
     @Autowired
     private JwtUtil jwtUtil;
 
     @Override
     protected void doFilterInternal(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, FilterChain filterChain) throws ServletException, IOException {
-
         String authorizationHeader = httpServletRequest.getHeader("Authorization");
-
         String token = null;
         String userName = null;
 
@@ -35,13 +33,9 @@ public class JwtFilter extends OncePerRequestFilter {
             token = authorizationHeader.substring(7);
             userName = jwtUtil.extractUsername(token);
         }
-
         if (userName != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-
             UserDetails userDetails = service.loadUserByUsername(userName);
-
             if (jwtUtil.validateToken(token, userDetails)) {
-
                 UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken =
                         new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
                 usernamePasswordAuthenticationToken

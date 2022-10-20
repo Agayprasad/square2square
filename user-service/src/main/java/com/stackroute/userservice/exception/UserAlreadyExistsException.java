@@ -3,11 +3,11 @@ package com.stackroute.userservice.exception;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
-public class UserAlreadyExists extends Exception {
+public class UserAlreadyExistsException extends Exception {
 
     private String message;
 
-    public UserAlreadyExists(String message) {
+    public UserAlreadyExistsException(String message) {
         super(message);
         this.message = message;
     }
