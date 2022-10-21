@@ -15,10 +15,17 @@ import com.stackroute.model.Payment;
 
 
 @RestController
+@CrossOrigin
 @RequestMapping("/api/v5")
 public class PaymentController {
 
     public PaymentService paymentService;
+
+    @GetMapping("/")
+    public String welcome(){
+
+        return "Welcome to Square 2 Square Application Payment Service ";
+    }
 
     @Autowired
     public PaymentController(PaymentService paymentService) {
@@ -44,7 +51,7 @@ public class PaymentController {
      */
 
     @GetMapping("/{id}")
-    public Optional<Payment> getPayments(@PathVariable int id) {
+    public Optional<Payment> getPayments(@PathVariable String id) {
         return paymentService.getPayment(id);
     }
     /*
@@ -55,7 +62,7 @@ public class PaymentController {
      */
 
     @PutMapping("/{id}/{status}")
-    public  Optional<Payment> updateOrder(@PathVariable String status, @PathVariable("id") int id) {
+    public  Optional<Payment> updateOrder(@PathVariable String status, @PathVariable("id") String id) {
         return paymentService.updatePayment(id, status);
     }
     /*
@@ -66,7 +73,7 @@ public class PaymentController {
      */
 
     @DeleteMapping("/{id}")
-    public ResponseEntity deletepaymentmathod(@PathVariable int id) {
+    public ResponseEntity deletepaymentmathod(@PathVariable String id) {
         paymentService.deletePayment(id);
         return new ResponseEntity(HttpStatus.OK);
 

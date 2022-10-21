@@ -1,5 +1,6 @@
 package com.stackroute.controller;
 
+import com.stackroute.exception.PropertyException;
 import com.stackroute.model.BookProperty;
 import com.stackroute.repository.BookingRepo;
 import com.stackroute.service.BookingService;
@@ -22,7 +23,6 @@ public class PropertyBookingController {
 
     @GetMapping("/")
     public String welcome(){
-
         return "Welcome to Square 2 Square Application Booking Service ";
     }
 
@@ -30,22 +30,22 @@ public class PropertyBookingController {
     private BookingRepo repo;
 
     @GetMapping("/findPropertiesById/{id}")
-    public ResponseEntity<Optional<BookProperty>> allProperties(@PathVariable String id){
+    public ResponseEntity<Optional<BookProperty>> allProperties(@PathVariable String id) throws PropertyException {
         return new ResponseEntity(reposervice.findPropertyById(id),HttpStatus.OK);
     }
 
 
 
 
-    @PutMapping("/BookProperty/{id}")
+    @PatchMapping("/BookProperty/{id}")
     public ResponseEntity<Optional<BookProperty>> bookProperty(@PathVariable @NotNull String id,
-                                               @RequestBody BookProperty bookProperty){
+                                                               @RequestBody BookProperty bookProperty) throws PropertyException {
         return new ResponseEntity(reposervice.bookProperty(id, bookProperty),HttpStatus.OK);
     }
 
 
     @DeleteMapping("/deleteBooking/{pid}")
-    public ResponseEntity<String> deleteBooking(@PathVariable String pid){
+    public ResponseEntity<String> deleteBooking(@PathVariable String pid) throws PropertyException {
         reposervice.deleteBookPropertyById(pid);
         return new ResponseEntity("Cancelled Successfully", HttpStatus.OK);
 
@@ -57,11 +57,15 @@ public class PropertyBookingController {
         return new ResponseEntity(reposervice.findBookingByEmailId(ownerEmailId),HttpStatus.OK);
     }
 
+    @GetMapping("/findBookingsByCustomerEmailId/{customerEmailId}")
+    public ResponseEntity<Optional<BookProperty>> allBookedPropertiesCustomer(@PathVariable String customerEmailId) throws PropertyException {
+        return new ResponseEntity(reposervice.findBookPropertyByCustomer(customerEmailId),HttpStatus.OK);
+    }
+
 //    @DeleteMapping("/deleteBooking/{pid}")
 //    public ResponseEntity<String> deleteBooking(@PathVariable String pid){
 ////        repo.deleteById(pid);
 //        return new ResponseEntity("Deleted Successfully", HttpStatus.OK);
-//
 //    }
 
 

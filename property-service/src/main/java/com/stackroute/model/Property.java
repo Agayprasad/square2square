@@ -36,6 +36,9 @@ public class Property {
     enum AreaDetails {square_ft , square_yd, square_mt , acre };
     private AreaDetails areaDetails;
 
+    enum Status {booked,available,sold};
+    private Status status;
+
     private double area;
 
 

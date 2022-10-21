@@ -52,7 +52,7 @@ public class PaymentService{
             info.setAmount(orderRequest.getAmount());
             info.setPaymentStatus("Pending");
             info.setUserEmail(orderRequest.getEmailId());
-            info.setBookingId(1);
+            info.setBookingId(response.razorpayOrderId);
 
             return paymentDao.save(info);
 
@@ -69,11 +69,11 @@ public class PaymentService{
         return client.orders.create(options);
     }
 
-    public Optional<Payment> getPayment(int id) {
+    public Optional<Payment> getPayment(String id) {
         return paymentDao.findById(id);
     }
 
-    public Optional<Payment> updatePayment(int id, String status) {
+    public Optional<Payment> updatePayment(String id, String status) {
 
         Payment updateInfo = paymentDao.findById(id).orElseThrow();
 
@@ -83,7 +83,7 @@ public class PaymentService{
 
         return Optional.ofNullable(updateInfo);
     }
-    public void deletePayment(int id){
+    public void deletePayment(String id){
         paymentDao.deleteById(id);
     }
 }

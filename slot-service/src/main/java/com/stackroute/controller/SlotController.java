@@ -24,6 +24,11 @@ public class SlotController {
     /*
      *This API is used for creating new Slot
      */
+    @GetMapping("/")
+    public String welcome(){
+
+        return "Welcome to Square 2 Square Application slot Service ";
+    }
     @PostMapping("/")
     public ResponseEntity<String> createSlot(@RequestBody SlotDetails slotDetails) throws JsonProcessingException, InvalidSlotDetailsException {
        try {
