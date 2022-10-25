@@ -13,7 +13,7 @@ import java.util.function.Function;
 
 @Component
 public class JwtUtil {
-    private String secret = "square2square";
+    private final String secret = "square2square";
 
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);

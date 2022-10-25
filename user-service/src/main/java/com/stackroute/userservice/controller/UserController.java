@@ -1,6 +1,7 @@
 package com.stackroute.userservice.controller;
 
-import com.stackroute.userservice.exception.UserAlreadyExists;
+import com.stackroute.userservice.exception.InvalidCredentialsException;
+import com.stackroute.userservice.exception.UserAlreadyExistsException;
 import com.stackroute.userservice.exception.UserNotFoundException;
 import com.stackroute.userservice.model.AuthRequest;
 import com.stackroute.userservice.model.User;
@@ -13,6 +14,8 @@ import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,7 +30,6 @@ public class UserController {
 
     @Autowired
     private AuthenticationManager authenticationManager;
-
     @Autowired
     private JwtUtil jwtUtil;
 
@@ -35,7 +37,7 @@ public class UserController {
     private Environment environment;
 
     @PostMapping("/registration")
-    public ResponseEntity addUser(@RequestBody User user) throws UserNotFoundException, UserAlreadyExists {
+    public ResponseEntity addUser(@RequestBody User user) throws UserNotFoundException, UserAlreadyExistsException {
 
             userService.addUser(user);
             return new ResponseEntity(environment.getProperty("USER_DETAILS_ADDED"),HttpStatus.CREATED);
@@ -46,10 +48,11 @@ public class UserController {
     public String loginUser(@RequestBody AuthRequest authRequest) throws Exception {
         try{
             authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(authRequest.getEmailId(), authRequest.getPassword())
-            );
-        } catch (Exception e){
-            throw new Exception("Invalid Email Id or password");
+                    new UsernamePasswordAuthenticationToken(authRequest.getEmailId(), authRequest.getPassword()));
+        } catch (DisabledException e) {
+            throw new Exception("USER_DISABLED", e);
+        } catch (BadCredentialsException e) {
+            throw new Exception("INVALID_CREDENTIALS", e);
         }
         return  jwtUtil.generateToken(authRequest.getEmailId());
     }
@@ -58,7 +61,7 @@ public class UserController {
     @Operation(summary = "Welcome user", description = "Welcome page")
     @SecurityRequirement(name = "Bearer Authentication")
     public String welcome() {
-        return "Welcome to Square2Square !!";
+        return "Welcome to Square2Square Application User service !!";
     }
 
     @GetMapping("/viewBuyerDetails")

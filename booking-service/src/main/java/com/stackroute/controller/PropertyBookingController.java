@@ -23,7 +23,6 @@ public class PropertyBookingController {
 
     @GetMapping("/")
     public String welcome(){
-
         return "Welcome to Square 2 Square Application Booking Service ";
     }
 
