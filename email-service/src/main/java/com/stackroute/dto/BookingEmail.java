@@ -2,6 +2,7 @@ package com.stackroute.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
@@ -9,6 +10,7 @@ import javax.validation.constraints.NotNull;
 
 @Data
 @AllArgsConstructor
+@NoArgsConstructor
 public class BookingEmail {
 
     @Email(regexp = "[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,3}",message = "give the correct email")
@@ -28,43 +30,13 @@ public class BookingEmail {
     private AreaDetails areaDetails;
    // @NotBlank(message = "areaType must not be empty")
     private AreaType areaType;
-    //@NotBlank(message = "status must not be empty")
     private Status status;
 
-    private enum Propertytype {
-        Plot,
-        Apartment,
-        Flats,
-        Villas
-    };
-
     private Integer level;
-
-    private enum AreaDetails {
-        Sq_ft,
-        Sq_Yd,
-        Sq_mt,
-        Acre
-    };
-
     private Double area;
 
-    private enum AreaType
-    {
-        Built_up,
-        saleable,
-        carpet,
-        plot
-    };
-
-    private enum Status {
-        Booked,
-        Available,
-        Sold
-    };
-
     private  Double amountPaid;
-    private  String paymentTransactionId;
+
 }
 
 

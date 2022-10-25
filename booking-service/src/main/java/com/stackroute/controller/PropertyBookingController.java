@@ -69,5 +69,8 @@ public class PropertyBookingController {
 //        return new ResponseEntity("Deleted Successfully", HttpStatus.OK);
 //    }
 
-
+    @PostMapping("/save")
+    public void saveBooking(@RequestBody BookProperty bookProperty) {
+        reposervice.saveBooking(bookProperty);
+    }
 }

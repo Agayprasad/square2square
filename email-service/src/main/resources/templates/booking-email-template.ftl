@@ -7,23 +7,23 @@
 <body>
 <table width="100%" border="0" cellspacing="0" cellpadding="0">
   <tr>
-    <td align="center" valign="top" bgcolor="#000000"
-        style="background-color: #000000;"><br> <br>
+    <td align="center" valign="top"
+        style="background-color: #838383;"><br> <br>
       <table width="600" border="0" cellspacing="0" cellpadding="0">
         <tr>
-          <td align="center" valign="top" bgcolor="#000000"
+          <td align="center" valign="top"
               style="background-color: #d3be6c; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #000000; padding: 0px 15px 10px 15px;">
-
+            <div>
             <div style="font-size: 48px; color:white;">
               <b>Square2Square</b>
             </div>
 
             <div style="font-size: 32px; color: #000000;">
             </div>
-            <div>
+            <div  style="background-color: #d3be6c; text-align:center;">
 
               <tr> <td><b>Owner Email Id:</b> <b>${email.ownerEmailId}</b></td> </tr>
-              <tr>  <td>  <b>customerEmailId:</b> <b>${email.customerEmailId}</b> </td> </tr>
+              <tr>  <td >  <b>customerEmailId:</b> <b>${email.customerEmailId}</b> </td> </tr>
               <tr>  <td><b>propertyId:</b>  <b>${email.propertyId}</b> </td> </tr>
               <tr>  <td><b>buildingName:</b> <b>${email.buildingName}</b> </td> </tr>
               <tr>  <td><b>price:</b> <b>${email.price}</b> </td> </tr>
@@ -38,10 +38,9 @@
               <tr>  <td><b>area:</b> <b>${email.area}</b> </td> </tr>
               <tr>  <td><b>areaType:</b> <b>${email.areaType}</b> </td> </tr>
               <tr>  <td><b>status:</b> <b>${email.status}</b> </td> </tr>
-              <tr>  <td><b>paymentTransactionId:</b> <b>${email.paymentTransactionId}</b> </td> </tr>
               <tr>  <td><b>amountPaid:</b> <b>${email.amountPaid}</b> </td> </tr>
               <br>
-
+            </div>
             </div>
           </td>
         </tr>

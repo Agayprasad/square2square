@@ -29,7 +29,7 @@ public class EmailService {
     @Autowired
     private Configuration config;
 
-    public MailResponse sendBookingEmail(Model model, BookingEmail request)
+    public MailResponse sendBookingEmail(BookingEmail bookingEmail)
     {
         MailResponse response = new MailResponse();
         MimeMessage message = sender.createMimeMessage();
@@ -39,16 +39,18 @@ public class EmailService {
                     StandardCharsets.UTF_8.name());
 
             Template t = config.getTemplate("booking-email-template.ftl");
-            String html = FreeMarkerTemplateUtils.processTemplateIntoString(t, model);
+            Map<String, Object> map = new HashMap<>();
+            map.put("email", bookingEmail);
+            String html = FreeMarkerTemplateUtils.processTemplateIntoString(t, map);
 
-            //helper.setTo(request.getTo());
-            helper.setTo(new String[]{request.getCustomerEmailId(), request.getOwnerEmailId()});
+            //helper.setTo(bookingEmail.getTo());
+            helper.setTo(new String[]{bookingEmail.getCustomerEmailId(), bookingEmail.getOwnerEmailId()});
             helper.setText(html, true);
-            helper.setSubject("Booking Details"); //request.getSubject()
-            helper.setFrom("square2squarenotify@gmail.com"); //request.getFrom()
+            helper.setSubject("Booking Details"); //bookingEmail.getSubject()
+            helper.setFrom("square2squarenotify@gmail.com"); //bookingEmail.getFrom()
 
             sender.send(message);
-            response.setMessage("mail send to : " + request.getCustomerEmailId() +" "+ request.getOwnerEmailId());
+            response.setMessage("mail send to : " + bookingEmail.getCustomerEmailId() +" "+ bookingEmail.getOwnerEmailId());
             response.setStatus(Boolean.TRUE);
 
 
@@ -91,5 +93,6 @@ public class EmailService {
             response.setStatus(Boolean.FALSE);
         }
         return response;
+        //return null;
     }
 }
