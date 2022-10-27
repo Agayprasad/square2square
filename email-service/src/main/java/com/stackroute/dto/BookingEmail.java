@@ -13,6 +13,7 @@ public class BookingEmail {
 
     @Email(regexp = "[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,3}",message = "give the correct email")
     private String ownerEmailId;
+    @Email(regexp = "[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,3}",message = "give the correct email")
     private String customerEmailId;
    @NotBlank(message = "propertyId must not be empty")
     private String propertyId;
@@ -31,7 +32,7 @@ public class BookingEmail {
     //@NotBlank(message = "status must not be empty")
     private Status status;
 
-    private enum Propertytype {
+    public enum Propertytype {
         Plot,
         Apartment,
         Flats,
@@ -40,7 +41,7 @@ public class BookingEmail {
 
     private Integer level;
 
-    private enum AreaDetails {
+    public enum AreaDetails {
         Sq_ft,
         Sq_Yd,
         Sq_mt,
@@ -49,7 +50,7 @@ public class BookingEmail {
 
     private Double area;
 
-    private enum AreaType
+    public enum AreaType
     {
         Built_up,
         saleable,
@@ -57,7 +58,7 @@ public class BookingEmail {
         plot
     };
 
-    private enum Status {
+    public enum Status {
         Booked,
         Available,
         Sold
