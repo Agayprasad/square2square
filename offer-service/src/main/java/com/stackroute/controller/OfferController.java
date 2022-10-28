@@ -19,6 +19,12 @@ public class OfferController {
     @Autowired
     OfferServiceImp offerServiceImp;
 
+    @GetMapping("/")
+    public String welcome(){
+
+        return "Welcome to Square 2 Square Application Offer Service ";
+    }
+
     @PostMapping("/addOffer")
     public void addOffer(@RequestBody Offer offer) {
         offerServiceImp.addOffer(offer);

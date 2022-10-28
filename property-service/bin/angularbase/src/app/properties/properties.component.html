@@ -1,0 +1,34 @@
+<div>
+    <div class="nav-bar">
+        <mat-toolbar color="primary">
+            <button mat-icon-button class="example-icon" aria-label="Example icon-button with menu icon">
+              <mat-icon>menu</mat-icon>
+            </button>
+            <span>Square2Square</span>
+            <span class="example-spacer"></span>
+            <button mat-icon-button class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
+              <mat-icon>person</mat-icon>
+            </button>
+        </mat-toolbar>          
+    </div>
+    <div class="properties">
+        <div *ngFor="let property of allProperties">
+            <mat-card class="example-card">
+                <mat-card-header>
+                  <mat-card-title>{{property.buildingName}}</mat-card-title>
+                  <mat-card-subtitle class="address">{{property.address.locality}}, {{property.address.city}}</mat-card-subtitle>
+                </mat-card-header>
+                <img mat-card-image src="{{property.propertyImages[0]}}" alt="Photo of a Shiba Inu">
+                <mat-card-content>
+                  <p>
+                    The Shiba Inu is the smallest of the six original.lsnd sd sd snd sdknsd skdnks dasd asd  asdnas dkas dnasd kas dkas dasd a dkas d asdakjd sdkj
+                  </p>
+                </mat-card-content>
+                <mat-card-actions class="buttons">
+                  <button mat-button *ngIf="property.status!='available'">{{property.status}}</button>
+                  <button mat-button *ngIf="property.status=='available'" (click)="makePayment(property)">BOOK</button>
+                </mat-card-actions>
+            </mat-card>    
+        </div>            
+    </div>
+</div>

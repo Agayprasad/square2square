@@ -27,6 +27,12 @@ public class PropertyController {
     Response code-200 OK,400 BadRequest
      */
 
+    @GetMapping("/")
+    public String welcome(){
+
+        return "Welcome to Square 2 Square Application property Service ";
+    }
+
     @PostMapping("/add")
     public ResponseEntity<?> addProperty(@RequestBody Property property) {
         try {

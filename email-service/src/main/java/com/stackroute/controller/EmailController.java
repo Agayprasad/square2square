@@ -6,25 +6,28 @@ import com.stackroute.dto.SlotEmail;
 import com.stackroute.service.EmailService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 
 @RestController
-//@RequestMapping("api/v7")
+@RequestMapping("/api/v7")
 public class EmailController {
 
 
     @Autowired
     private EmailService service;
 
+    @GetMapping("/")
+    public String welcome(){
+
+        return "Welcome to Square 2 Square Application Email Service ";
+    }
 
     @PostMapping("/sendingbookingemail")
-    public MailResponse sendBookingEmail(Model model,@Valid @RequestBody BookingEmail bookingEmail) {
-        model.addAttribute("email",bookingEmail);
-        return service.sendBookingEmail( model, bookingEmail);
+    public MailResponse sendBookingEmail(@Valid @RequestBody BookingEmail bookingEmail) {
+
+        return service.sendBookingEmail(bookingEmail);
     }
 
     @PostMapping("/sendingslotemail")

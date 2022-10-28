@@ -1,0 +1,93 @@
+version: '3.6'
+
+services:
+  user-service:
+    build: user-service/
+    restart: always
+    ports:
+      - "8087:8087"
+
+  property-service:
+    build:
+      context: ./property-service/
+      dockerfile: Dockerfile
+    hostname: localhost
+    restart: always
+    ports:
+      - "8085:8085"
+
+  offer-service:
+    build:
+      context: ./offer-service/
+      dockerfile: Dockerfile
+    hostname: localhost
+    restart: always
+    ports:
+      - "8083:8083"
+
+  slot-service:
+    build:
+      context: ./slot-service/
+      dockerfile: Dockerfile
+    hostname: localhost
+    restart: always
+    ports:
+      - "8086:8086"
+
+  payment-service:
+    build:
+      context: ./payment-service/
+      dockerfile: Dockerfile
+    hostname: localhost
+    restart: always
+    ports:
+      - "8084:8084"
+
+  booking-service:
+    build:
+      context: ./booking-service/
+      dockerfile: Dockerfile
+    hostname: localhost
+    restart: always
+    ports:
+      - "8081:8081"
+
+  email-service:
+    build:
+      context: ./email-service/
+      dockerfile: Dockerfile
+    hostname: localhost
+    restart: always
+
+    ports:
+      - "8082:8082"
+
+  eureka-server:
+    build:
+      context: ./eureka-server/
+      dockerfile: Dockerfile
+    hostname: localhost
+    restart: always
+
+    ports:
+      - "8761:8761"
+
+  mongodb:
+    image: mongo:latest
+    restart: always
+    ports:
+      - "27017:27017"
+
+  rabbitmq:
+    image: 'rabbitmq:3.6-management-alpine'
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      AMQP_URL: 'amqp://rabbitmq?connection_attempts=5&retry_delay=5'
+      RABBITMQ_DEFAULT_USER: "guest"
+      RABBITMQ_DEFAULT_PASS: "guest"
+    networks:
+      - network
+networks:
+  network: {}
