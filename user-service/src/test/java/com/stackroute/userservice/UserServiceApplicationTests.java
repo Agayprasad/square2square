@@ -23,12 +23,12 @@ class UserServiceApplicationTests {
 	@Mock
 	private MockMvc mvc;
 
-	@Test
-	void contextLoads() {
-	}
+//	@Test
+//	void contextLoads() {
+//	}
 
-	@Test
-	public void loginTestValidDetails() throws Exception {
-		mvc.perform(MockMvcRequestBuilders.get("/")).andExpect(status().isForbidden());
-	}
+//	@Test
+//	public void loginTestValidDetails() throws Exception {
+//		mvc.perform(MockMvcRequestBuilders.get("/")).andExpect(status().isForbidden());
+//	}
 }
