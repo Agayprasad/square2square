@@ -94,5 +94,13 @@ services:
       RABBITMQ_DEFAULT_PASS: "guest"
     networks:
       - network
-networks:
-  network: {}
+
+  mysqldb:
+    image: mysql
+    container_name: mysqldb
+    ports:
+      - 3306:3306
+    environment:
+      - MYSQL_DATABASE: square2square
+      - MYSQL_USERNAme: root
+      - MYSQL_PASSWORD: root
