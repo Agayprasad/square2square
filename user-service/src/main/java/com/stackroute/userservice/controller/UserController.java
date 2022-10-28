@@ -61,7 +61,7 @@ public class UserController {
     @Operation(summary = "Welcome user", description = "Welcome page")
     @SecurityRequirement(name = "Bearer Authentication")
     public String welcome() {
-        return "Welcome to Square2Square !!";
+        return "Welcome to Square2Square Application User service !!";
     }
 
     @GetMapping("/viewBuyerDetails")

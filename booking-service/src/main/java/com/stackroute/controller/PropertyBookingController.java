@@ -23,7 +23,6 @@ public class PropertyBookingController {
 
     @GetMapping("/")
     public String welcome(){
-
         return "Welcome to Square 2 Square Application Booking Service ";
     }
 
@@ -69,5 +68,8 @@ public class PropertyBookingController {
 //        return new ResponseEntity("Deleted Successfully", HttpStatus.OK);
 //    }
 
-
+    @PostMapping("/save")
+    public void saveBooking(@RequestBody BookProperty bookProperty) {
+        reposervice.saveBooking(bookProperty);
+    }
 }

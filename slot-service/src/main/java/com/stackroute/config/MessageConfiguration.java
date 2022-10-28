@@ -10,12 +10,12 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class MessageConfiguration {
 
-    public static final String SLOT_EXCHANGE = "slot_exchange";
+    public static final String DIRECT_EXCHANGE = "direct_exchange";
     public static final String SLOT_ROUTING = "slot_routing";
 
     @Bean
     public DirectExchange directExchange() {
-        return new DirectExchange(SLOT_EXCHANGE);
+        return new DirectExchange(DIRECT_EXCHANGE);
     }
 
     @Bean

@@ -1,9 +1,11 @@
 package com.stackroute.service;
 
+import com.stackroute.config.BookingPublisher;
 import com.stackroute.exception.PropertyException;
 import com.stackroute.model.Status;
 import com.stackroute.repository.BookingRepo;
 import com.stackroute.model.BookProperty;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -15,6 +17,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@Slf4j
 public class BookingServiceImpl implements BookingService {
 
     @Autowired
@@ -25,6 +28,9 @@ public class BookingServiceImpl implements BookingService {
 
     @Autowired
     private MongoTemplate mongoTemplate;
+
+    @Autowired
+    private BookingPublisher bookingPublisher;
 
     @Override
     public Optional<BookProperty> bookProperty(String id, BookProperty bookProperty) throws PropertyException {
@@ -39,11 +45,15 @@ public class BookingServiceImpl implements BookingService {
                 book.setAmountPaid(bookProperty.getAmountPaid());
                 book.setStatus(Status.Booked);
                 mongoOperation.save(book);
+                bookingPublisher.sendMessageToRabbitMq(book);
+                log.info("Sending message to rabbitmq after booking...");
             } else if (bookProperty.getAmountPaid() == book.getPropertyValue()) {
                 book.setCustomerEmailId(bookProperty.getCustomerEmailId());
                 book.setAmountPaid(bookProperty.getAmountPaid());
                 book.setStatus(Status.Paid);
                 mongoOperation.save(book);
+                bookingPublisher.sendMessageToRabbitMq(book);
+                log.info("Sending property booking details to rabbitmq after paying...");
             }
             return repo.findById(id);
         }else {
@@ -115,4 +125,8 @@ public class BookingServiceImpl implements BookingService {
 //    public void deleteBookPropertyById(String propertyId) {
 //
 //    }
+
+    public void saveBooking(BookProperty bookProperty) {
+        repo.save(bookProperty);
+    }
 }

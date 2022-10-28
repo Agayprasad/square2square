@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface BookingService {
-
+    public void saveBooking(BookProperty bookProperty);
     Optional<BookProperty> bookProperty(String id, BookProperty bookProperty) throws PropertyException;
     //    BookProperty findBookProperty(String propertyId);
     Optional<BookProperty> findPropertyById(String id) throws PropertyException;

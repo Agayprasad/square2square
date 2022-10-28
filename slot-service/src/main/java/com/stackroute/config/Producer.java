@@ -12,6 +12,6 @@ public class Producer {
     private RabbitTemplate rabbitTemplate;
 
     public void sendMessageToRabbitMq(SlotDetails slotDetails) {
-        rabbitTemplate.convertAndSend(MessageConfiguration.SLOT_EXCHANGE, MessageConfiguration.SLOT_ROUTING, slotDetails);
+        rabbitTemplate.convertAndSend(MessageConfiguration.DIRECT_EXCHANGE, MessageConfiguration.SLOT_ROUTING, slotDetails);
     }
 }
