@@ -23,7 +23,7 @@ public class PaymentService{
 
     private RazorpayClient client;
     private static final String SECRET_ID1 = "rzp_test_8x3rVxWmbwZUmx";
-    private static final String SECRET_KEY1 = "Qe6QEtNEM653LW5gmpsDdZ8G\n";
+    private static final String SECRET_KEY1 = "Qe6QEtNEM653LW5gmpsDdZ8G";
 
     private String rzOrderId;
 

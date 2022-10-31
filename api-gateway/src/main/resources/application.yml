@@ -14,39 +14,53 @@ spring:
       routes:
         ## USER SERVICE
         - id: user-service
-          uri: lb://USER-SERVICE
+          uri: lb://user-service
           predicates:
-            - Path=/api/v1/**
+            - Path=/user-service/**
+          filters:
+            - RewritePath=/user-service(?<segment>/?.*), $\{segment}
         ## PROPERTY SERVICE
         - id: property-service
-          uri: lb://PROPERTY-SERVICE
+          uri: lb://property-service
           predicates:
-            - Path=/api/v2/**
+            - Path=/property-service/**
+          filters:
+            - RewritePath=/property-service(?<segment>/?.*), $\{segment}
         ## OFFER SERVICE
         - id: offer-service
-          uri: lb://OFFER-SERVICE
+          uri: lb://offer-service
           predicates:
-            - Path=/api/v3/**
+            - Path=/offer-service/**
+          filters:
+            - RewritePath=/offer-service(?<segment>/?.*), $\{segment}
         ## SLOT SERVICE
         - id: slot-service
-          uri: lb://SLOT-SERVICE
+          uri: lb://slot-service
           predicates:
-            - Path=/api/v4/**
+            - Path=/slot-service/**
+          filters:
+            - RewritePath=/slot-service(?<segment>/?.*), $\{segment}
         ## PAYMENT SERVICE
         - id: payment-service
-          uri: lb://PAYMENT-SERVICE
+          uri: lb://payment-service
           predicates:
-            - Path=/api/v5/**
+            - Path=/payment-service/**
+          filters:
+            - RewritePath=/payment-service(?<segment>/?.*), $\{segment}
         ## BOOKING SERVICE
         - id: booking-service
-          uri: lb://BOOKING-SERVICE
+          uri: lb://booking-service
           predicates:
-            - Path=/api/v6/**
+            - Path=/booking-service/**
+          filters:
+            - RewritePath=/booking-service(?<segment>/?.*), $\{segment}
         ## EMAIL SERVICE
         - id: email-service
-          uri: lb://EMAIL-SERVICE
+          uri: lb://email-service
           predicates:
-            - Path=/api/v7/**
+            - Path=/email-service/**
+          filters:
+            - RewritePath=/email-service(?<segment>/?.*), $\{segment}
 
 
 
