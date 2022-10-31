@@ -1,6 +1,7 @@
 package com.stackroute.config;
 
 import org.springframework.amqp.core.DirectExchange;
+import org.springframework.amqp.core.TopicExchange;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
@@ -11,7 +12,7 @@ import org.springframework.context.annotation.Configuration;
 public class MessageConfiguration {
 
     public static final String SLOT_EXCHANGE = "slot_exchange";
-    public static final String SLOT_ROUTING = "slot_routing";
+    public static final String SLOT_ROUTING_KEY = "slot_routing";
 
     @Bean
     public DirectExchange directExchange() {

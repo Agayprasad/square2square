@@ -25,9 +25,9 @@ public class EmailController {
     }
 
     @PostMapping("/sendingbookingemail")
-    public MailResponse sendBookingEmail(Model model,@Valid @RequestBody BookingEmail bookingEmail) {
-        model.addAttribute("email",bookingEmail);
-        return service.sendBookingEmail( model, bookingEmail);
+    public MailResponse sendBookingEmail(@Valid @RequestBody BookingEmail bookingEmail) {
+
+        return service.sendBookingEmail(bookingEmail);
     }
 
     @PostMapping("/sendingslotemail")
