@@ -59,7 +59,7 @@ public class UserRepositoryTest {
         user.setCity("Thirunelveli");
         user.setMobileNumber(8956859565L);
         user.setProfilePicture("profile.jpeg");
-        userRepository.save(user);
+         userRepository.save(user);
 
         User exsistingUser = userRepository.findById("rubella@gmail.com").get();
         exsistingUser.setPassword("rubella@001");
