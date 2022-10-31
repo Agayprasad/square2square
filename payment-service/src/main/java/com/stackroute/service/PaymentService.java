@@ -22,8 +22,8 @@ public class PaymentService{
     private PaymentRepoDao paymentDao;
 
     private RazorpayClient client;
-    private static final String SECRET_ID1 = "rzp_test_bnVeieQQE09UXc";
-    private static final String SECRET_KEY1 = "QcAw2D1MZ9AMPINT3afDnJrj";
+    private static final String SECRET_ID1 = "rzp_test_8x3rVxWmbwZUmx";
+    private static final String SECRET_KEY1 = "Qe6QEtNEM653LW5gmpsDdZ8G";
 
     private String rzOrderId;
 
@@ -53,7 +53,7 @@ public class PaymentService{
             info.setPaymentStatus("Pending");
             info.setUserEmail(orderRequest.getEmailId());
             info.setBookingId(response.razorpayOrderId);
-
+            System.out.println(info.toString());
             return paymentDao.save(info);
 
 
