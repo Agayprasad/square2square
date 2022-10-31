@@ -53,7 +53,7 @@ public class PaymentService{
             info.setPaymentStatus("Pending");
             info.setUserEmail(orderRequest.getEmailId());
             info.setBookingId(response.razorpayOrderId);
-
+            System.out.println(info.toString());
             return paymentDao.save(info);
 
 

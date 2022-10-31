@@ -3,6 +3,7 @@ package com.stackroute.userservice;
 import com.stackroute.userservice.repository.UserRepository;
 import com.stackroute.userservice.service.UserServiceImpl;
 import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -17,18 +18,16 @@ class UserServiceApplicationTests {
 	@Mock
 	UserRepository userRepository;
 
-	@Mock
+	@InjectMocks
 	UserServiceImpl userService;
 
-	@Mock
-	private MockMvc mvc;
+	@Test
+	void contextLoads() {
+	}
 
-//	@Test
-//	void contextLoads() {
-//	}
+	@Test
+	public void testAddUser(){
 
-//	@Test
-//	public void loginTestValidDetails() throws Exception {
-//		mvc.perform(MockMvcRequestBuilders.get("/")).andExpect(status().isForbidden());
-//	}
+	}
+
 }
