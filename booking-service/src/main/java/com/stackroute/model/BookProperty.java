@@ -14,7 +14,7 @@ import java.util.List;
 
 @Data
 @NoArgsConstructor
-@Document(collection = "New")
+@Document
 public class BookProperty {
 
     @Id private String propertyId;

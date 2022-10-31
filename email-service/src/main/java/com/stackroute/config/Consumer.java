@@ -7,9 +7,6 @@ import com.stackroute.dto.SlotEmail;
 import com.stackroute.service.EmailService;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.amqp.rabbit.annotation.Exchange;
-import org.springframework.amqp.rabbit.annotation.Queue;
-import org.springframework.amqp.rabbit.annotation.QueueBinding;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -23,7 +20,7 @@ public class Consumer {
     @Autowired
     private EmailService service;
 
-    @RabbitListener(bindings = @QueueBinding(exchange = @Exchange(MessageConfiguration.DIRECT_EXCHANGE), value = @Queue(MessageConfiguration.SLOT_QUEUE)) /*queues = MessageConfiguration.SLOT_QUEUE*/)
+    @RabbitListener(queues = MessageConfiguration.SLOT_QUEUE)
     public void getSlotEmailFromRabbitMq(SlotDetails slotDetails) {
 
         SlotEmail slotEmail = new SlotEmail();
@@ -42,7 +39,7 @@ public class Consumer {
 
     }
 
-    @RabbitListener(bindings = @QueueBinding(exchange = @Exchange(MessageConfiguration.DIRECT_EXCHANGE), value = @Queue(MessageConfiguration.BOOKPROPERTY_QUEUE))/*queues = MessageConfiguration.BOOKPROPERTY_QUEUE*/)
+    @RabbitListener(queues = MessageConfiguration.BOOKPROPERTY_QUEUE)
     public void getPropertyBookingEmailFromRabbitMq(BookProperty bookProperty) {
 
         BookingEmail bookingEmail = new BookingEmail();

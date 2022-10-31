@@ -15,6 +15,7 @@ public class BookingEmail {
 
     @Email(regexp = "[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,3}",message = "give the correct email")
     private String ownerEmailId;
+    @Email(regexp = "[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,3}",message = "give the correct email")
     private String customerEmailId;
    @NotBlank(message = "propertyId must not be empty")
     private String propertyId;
@@ -31,10 +32,8 @@ public class BookingEmail {
    // @NotBlank(message = "areaType must not be empty")
     private AreaType areaType;
     private Status status;
-
     private Integer level;
     private Double area;
-
     private  Double amountPaid;
 
 }

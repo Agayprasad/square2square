@@ -1,0 +1,105 @@
+version: '3.6'
+
+services:
+
+  api-gateway:
+    build: api-gateway/
+    restart: always
+    network_mode: host
+    hostname: localhost
+    ports:
+      - "8080:8080"
+
+  user-service:
+    build: user-service/
+    network_mode: host
+    hostname: localhost
+    restart: always
+    ports:
+      - "8087:8087"
+
+  property-service:
+    build: property-service/
+    network_mode: host
+    hostname: localhost
+    restart: always
+    ports:
+      - "8085:8085"
+
+  offer-service:
+    build: offer-service/
+    network_mode: host
+    hostname: localhost
+    restart: always
+    ports:
+      - "8083:8083"
+
+  slot-service:
+    build: slot-service/
+    network_mode: host
+    hostname: localhost
+    restart: always
+    ports:
+      - "8086:8086"
+
+  payment-service:
+    build: payment-service/
+    network_mode: host
+    hostname: localhost
+    restart: always
+    ports:
+      - "8084:8084"
+
+  booking-service:
+    build: booking-service/
+    network_mode: host
+    hostname: localhost
+    restart: always
+    ports:
+      - "8081:8081"
+
+  email-service:
+    build: email-service/
+    network_mode: host
+    hostname: localhost
+    restart: always
+    ports:
+      - "8082:8082"
+
+  eureka-server:
+    build: eureka-server/
+    network_mode: host
+    hostname: localhost
+    restart: always
+    ports:
+      - "8761:8761"
+
+  mongodb:
+    image: mongo:latest
+    container_name: mongo-container
+    network_mode: host
+    hostname: localhost
+    restart: always
+    ports:
+      - 27017:27017
+
+  rabbitmq:
+    image: 'rabbitmq:3.6-management-alpine'
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      AMQP_URL: 'amqp://rabbitmq?connection_attempts=5&retry_delay=5'
+      RABBITMQ_DEFAULT_USER: "guest"
+      RABBITMQ_DEFAULT_PASS: "guest"
+
+  mysqldb:
+    image: mysql
+    container_name: mysqldb
+    ports:
+      - 3306:3306
+    environment:
+      MYSQL_DATABASE: square2square
+      MYSQL_USERNAME: root
+      MYSQL_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: root
