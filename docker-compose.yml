@@ -92,8 +92,6 @@ services:
       AMQP_URL: 'amqp://rabbitmq?connection_attempts=5&retry_delay=5'
       RABBITMQ_DEFAULT_USER: "guest"
       RABBITMQ_DEFAULT_PASS: "guest"
-    networks:
-      - network
 
   mysqldb:
     image: mysql
@@ -101,6 +99,7 @@ services:
     ports:
       - 3306:3306
     environment:
-      - MYSQL_DATABASE: square2square
-      - MYSQL_USERNAme: root
-      - MYSQL_PASSWORD: root
+      MYSQL_DATABASE: square2square
+      MYSQL_USERNAME: root
+      MYSQL_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: root

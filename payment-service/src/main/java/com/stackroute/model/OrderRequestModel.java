@@ -1,9 +1,6 @@
 package com.stackroute.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigInteger;
 
@@ -14,7 +11,7 @@ import javax.persistence.*;
 @Getter
 @Setter
 @AllArgsConstructor
-
+@NoArgsConstructor
 public class OrderRequestModel {
 
     @Id
