@@ -63,11 +63,5 @@ public class PropertyBookingController {
         return new ResponseEntity(reposervice.findBookPropertyByCustomer(customerEmailId),HttpStatus.OK);
     }
 
-//    @DeleteMapping("/deleteBooking/{pid}")
-//    public ResponseEntity<String> deleteBooking(@PathVariable String pid){
-////        repo.deleteById(pid);
-//        return new ResponseEntity("Deleted Successfully", HttpStatus.OK);
-//    }
-
 
 }

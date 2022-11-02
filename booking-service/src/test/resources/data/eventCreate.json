@@ -1,0 +1,9 @@
+[{
+  "propertyId": "S2S01",
+  "propertyValue": 400000,
+  "propertyImages" : ["description"],
+  "amountPaid": 300000,
+  "ownerEmailId" : "owneremail",
+  "customerEmailId" : "customeremail",
+  "status": "Booked"
+}]
