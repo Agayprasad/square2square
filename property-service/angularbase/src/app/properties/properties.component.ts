@@ -42,8 +42,8 @@ export class PropertiesComponent implements OnInit {
           console.log(true);
 
           var options = {
-            key: 'rzp_test_bnVeieQQE09UXc', // Enter the Key ID generated from the Dashboard
-            amount: res.amount, // Amount is in currency subunits. Default currency is
+            key: 'rzp_test_G6FGLv7baQFcru', // Enter the Key ID generated from the Dashboard
+            amount: res.amount*100, // Amount is in currency subunits. Default currency is
 
             currency: res.currency,
             name: 'Square2Square',
@@ -110,6 +110,33 @@ export class PropertiesComponent implements OnInit {
               this.apiService.updatePayment(res.paymentId, 'SUCCESS').subscribe(()=>{});
               
               clearInterval(check);
+              let bookedProperty = {
+                "address": {
+                  "city": property.address.city,
+                  "locality": property.address.locality,
+                  "pincode": property.address.pincode,
+                  "propertyNumber": property.address.propertyNumber,
+                  "state": property.address.state
+                },
+                "amountPaid": property.amount,
+                "area": property.area,
+                "areaDetails": property.areaDetails,
+                "areaType": "Built_up",
+                "buildingName": property.buildingName,
+                "customerEmailId": "agayprasadsharma29@gmail.com",
+                "level": property.level,
+                "ownerEmailId": property.emailId,
+                "price": property.price,
+                "propertyId": property.propertyId,
+                "propertyImages": property.propertyImages,      
+                "propertyValue": property.propertyValue,
+                "propertytype": property.propertyType,
+                "status": "Booked"
+              }
+              this.apiService.bookProperty(bookedProperty).subscribe(data=>{
+                console.log(data);
+                
+              })
             }
           }, 10000);
         }

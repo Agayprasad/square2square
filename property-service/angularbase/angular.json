@@ -1,5 +1,8 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "cli": {
+    "analytics": "7ffa5768-15bd-4efc-90a0-05caf49ea646"
+  },
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
