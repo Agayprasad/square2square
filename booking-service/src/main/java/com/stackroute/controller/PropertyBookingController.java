@@ -14,6 +14,7 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/v6")
+@CrossOrigin
 public class PropertyBookingController {
 
     @Autowired
@@ -37,7 +38,7 @@ public class PropertyBookingController {
 
 
 
-    @PatchMapping("/BookProperty/{id}")
+    @PostMapping("/BookProperty/{id}")
     public ResponseEntity<Optional<BookProperty>> bookProperty(@PathVariable @NotNull String id,
                                                                @RequestBody BookProperty bookProperty) throws PropertyException {
         return new ResponseEntity(reposervice.bookProperty(id, bookProperty),HttpStatus.OK);
@@ -68,8 +69,8 @@ public class PropertyBookingController {
 //        return new ResponseEntity("Deleted Successfully", HttpStatus.OK);
 //    }
 
-    @PostMapping("/save")
+   /* @PostMapping("/save")
     public void saveBooking(@RequestBody BookProperty bookProperty) {
         reposervice.saveBooking(bookProperty);
-    }
+    }*/
 }

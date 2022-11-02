@@ -25,7 +25,10 @@ public class Property {
 
     private float price;
 
-    public enum PropertyType {plot , apartment, flats,villas };
+    public enum PropertyType {Plot,
+        Apartment,
+        Flats,
+        Villas};
     private PropertyType propertyType;
 
 
@@ -33,7 +36,10 @@ public class Property {
 
     private int level;
 
-    public enum AreaDetails {square_ft , square_yd, square_mt , acre };
+    public enum AreaDetails {Sq_ft,
+        Sq_Yd,
+        Sq_mt,
+        Acre};
     private AreaDetails areaDetails;
 
     public enum Status {booked,available,sold};

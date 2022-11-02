@@ -33,33 +33,39 @@ public class BookingServiceImpl implements BookingService {
     private BookingPublisher bookingPublisher;
 
     @Override
-    public Optional<BookProperty> bookProperty(String id, BookProperty bookProperty) throws PropertyException {
+    public BookProperty bookProperty(String id, BookProperty bookProperty) throws PropertyException {
 
-        Query query = new Query();
-        BookProperty book = mongoOperation
-                .findOne(query.addCriteria(Criteria.where("_id")
-                        .is(id)), BookProperty.class);
+        //Query query = new Query();
+       // BookProperty book = repo.findById(id).get();
+        /*
         if (book != null) {
-            if (bookProperty.getAmountPaid() < book.getPropertyValue()) {
-                book.setCustomerEmailId(bookProperty.getCustomerEmailId());
-                book.setAmountPaid(bookProperty.getAmountPaid());
-                book.setStatus(Status.Booked);
+            if (bookProperty.getAmountPaid() <book.getPropertyValue()) {
+               // book.setCustomerEmailId(bookProperty.getCustomerEmailId());
+               // book.setAmountPaid(bookProperty.getAmountPaid());
+                bookProperty.setStatus(Status.Booked);
                 mongoOperation.save(book);
                 bookingPublisher.sendMessageToRabbitMq(book);
                 log.info("Sending message to rabbitmq after booking...");
             } else if (bookProperty.getAmountPaid() == book.getPropertyValue()) {
-                book.setCustomerEmailId(bookProperty.getCustomerEmailId());
-                book.setAmountPaid(bookProperty.getAmountPaid());
-                book.setStatus(Status.Paid);
+               // book.setCustomerEmailId(bookProperty.getCustomerEmailId());
+               // book.setAmountPaid(bookProperty.getAmountPaid());
+                bookProperty.setStatus(Status.Paid);
                 mongoOperation.save(book);
                 bookingPublisher.sendMessageToRabbitMq(book);
                 log.info("Sending property booking details to rabbitmq after paying...");
             }
-            return repo.findById(id);
+
         }else {
-            throw new PropertyException("Property not found");
+            //throw new PropertyException("Property not found");
+            repo.save(bookProperty);
         }
 
+         */
+        bookingPublisher.sendMessageToRabbitMq(bookProperty);
+        log.info("Sending message to rabbitmq after booking...");
+        return repo.save(bookProperty);
+
+       // return repo.findById(id);
     }
     //
 //    @Override

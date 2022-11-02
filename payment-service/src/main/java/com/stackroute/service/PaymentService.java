@@ -22,8 +22,8 @@ public class PaymentService{
     private PaymentRepoDao paymentDao;
 
     private RazorpayClient client;
-    private static final String SECRET_ID1 = "rzp_test_8x3rVxWmbwZUmx";
-    private static final String SECRET_KEY1 = "Qe6QEtNEM653LW5gmpsDdZ8G";
+    private static final String SECRET_ID1 = "rzp_test_G6FGLv7baQFcru";
+    private static final String SECRET_KEY1 = "3uk6hJKGKUG8MIKucsaMGrVF";
 
     private String rzOrderId;
 
