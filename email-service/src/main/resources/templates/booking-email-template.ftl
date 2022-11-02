@@ -33,7 +33,7 @@ color: rgb(67, 111, 24);
 
 
 <body>
-<div style="background-color: #cba8a3; padding: 3px; width: 670px; margin: 0 auto; border: 4px solid rgb(108, 68, 169);
+<div style="background-color: #ffffff; padding: 3px; width: 670px; margin: 0 auto; border: 4px solid rgb(108, 68, 169);
     border-radius: 14px;">
 
         <div style="background-color: #ffffff;   font-size: 30px; display: flex;">
