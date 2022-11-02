@@ -1,5 +1,7 @@
 package com.stackroute.model;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 //import lombok.AllArgsConstructor;
 //import lombok.Getter;
@@ -14,7 +16,9 @@ import java.util.List;
 
 @Data
 @NoArgsConstructor
-@Document
+@AllArgsConstructor
+@Document(collection = "New")
+@Builder
 public class BookProperty {
 
     @Id private String propertyId;
