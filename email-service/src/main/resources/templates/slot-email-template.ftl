@@ -1,49 +1,97 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
+
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Square2Square</title>
+    <style>
+        table {
+border-collapse: collapse;
+font-size: 15px;
+width: 100%;
+}
+
+        td{
+padding: 10px;
+border-bottom: 1px solid rgb(29, 85, 125);
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+text-align: justify;
+}
+        img{
+width: 90px;
+border-radius: 50px;
+padding: 20px;
+}
+.heading {
+margin: auto;
+margin-left: 0px;
+font-family: Georgia, 'Times New Roman', Times, serif;
+font-weight: 600;
+color: rgb(67, 111, 24);
+}
+</style>
 </head>
 
+
 <body>
-<table width="100%" border="0" cellspacing="0" cellpadding="0">
-    <tr>
-        <td align="center" valign="top" bgcolor="#838383"
-            style="background-color: #838383;"><br> <br>
-            <table width="600" border="0" cellspacing="0" cellpadding="0">
-                <tr>
-                    <td align="center" valign="top" bgcolor="#d3be6c"
-                        style="background-color: #d3be6c; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #000000; padding: 0px 15px 10px 15px;">
+<div style="background-color: #f1fb89; padding: 3px; width: 670px; margin: 0 auto; border: 4px solid rgb(108, 68, 169);
+    border-radius: 14px;">
 
-                        <div style="font-size: 48px; color:blue;">
-                            <b>Square2Square</b>
-                        </div>
+        <div style="background-color: #ffffff;   font-size: 30px; display: flex;">
+            <img src="https://drive.google.com/uc?export=view&id=1skSKDf_2sylut3h-wvjr_d-omYHI5KPQ" />
+            <div class="heading">Square2Square
+                <br> <div style="font-family: 'Courier New', Courier, monospace; font-size: 10px; padding-top: 3px;"> A Real Estate Agency</div>
+            </div>
 
-                        <div style="font-size: 24px; color: #000000;">
-                            <br> Slot Details Update<br>
-                            <br>
-                            <b>Owner Email Id:</b>
-                            <b>${email.ownerEmailId}</b><br>
-                            <b>Customer Email Id:</b>
-                            <b>${email.customerEmailId}</b><br>
-                            <b>Slot Id:</b>
-                            <b>${email.slotId}</b><br>
-                            <b>Property Id:</b>
-                            <b>${email.propertyId}</b><br>
-                            <b>Date:</b>
-                            <b>${email.date}</b><br>
-                            <b>Time Slot:</b>
-                            <b>${email.startTime}</b>
-                            <b> - </b>
-                            <b>${email.endTime}</b><br>
-                            <b>Property Address:</b>
-                            <b>${email.address}</b>
-                            <br>
-                        </div>
+        </div>
+        <div style="background-color: #ffffff; ">
+                <table>
+                    <tr>
+                        <td>Owner Email Id</td>
+                        <td>${email.ownerEmailId}</td>
+                    </tr>
+                    <tr>
+                        <td>Customer Email Id</td>
+                        <td>${email.customerEmailId}</td>
+                    </tr>
+                    <tr>
+                        <td>Slot Id</td>
+                        <td>${email.slotId}</td>
+                    </tr>
+                    <tr>
+                        <td>PropertyId</td>
+                        <td>${email.propertyId}</td>
+                    </tr>
+                    <tr>
+                        <td>Date</td>
+                        <td>${email.date}</td>
+                    </tr>
+                    <tr>
+                        <td>Time Slot</td>
+                        <td>${email.startTime} - ${email.endTime}</td>
+                    </tr>
+                    <tr>
+                        <td>Property Address</td>
+                        <td>${email.address}</td>
+                    </tr>
 
-                    </td>
-                </tr>
-            </table> <br> <br></td>
-    </tr>
-</table>
+                </table>
+        </div>
+        <div style="color: #060f6f; padding: 5px; width: 100%;">
+            <p>
+                Hi,
+            </br></br>
+                If you have not made this transaction or notice any error please contact us at <span style="color: rgb(31, 98, 192); "> <a href="#">square2squarenotify@gmail.com <a></span>
+            </br></br>
+                Cheers!
+            </br>
+                Team Square2Square
+            </p>
+        </div>
+        <hr>
+        <div style="color: rgb(87, 81, 81);">
+            *Disclaimer : Contents of this message are for information purposes only and does not constitute an offer to purchase any property or to avail of any service. Square2Square makes no warranties or representations as to the accuracy and accepts no liability for the consequences of any actions taken on the basis of information provided in the message.
+        </div>
+    </div>
 </body>
+
 </html>

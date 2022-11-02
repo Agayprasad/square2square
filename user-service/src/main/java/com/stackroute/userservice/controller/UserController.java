@@ -36,6 +36,8 @@ public class UserController {
     @Autowired
     private Environment environment;
 
+
+
     @PostMapping("/registration")
     public ResponseEntity addUser(@RequestBody User user) throws UserNotFoundException, UserAlreadyExistsException {
 
