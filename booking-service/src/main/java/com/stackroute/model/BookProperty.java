@@ -16,13 +16,9 @@ import java.util.List;
 
 @Data
 @NoArgsConstructor
-<<<<<<< HEAD
 @AllArgsConstructor
 @Document(collection = "New")
 @Builder
-=======
-@Document
->>>>>>> 1418148b73d28467f187860b0b9dbfd6258fe1c9
 public class BookProperty {
 
     @Id private String propertyId;
