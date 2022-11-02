@@ -22,8 +22,8 @@ public class PaymentService{
     private PaymentRepoDao paymentDao;
 
     private RazorpayClient client;
-    private static final String SECRET_ID1 = "rzp_test_bnVeieQQE09UXc";
-    private static final String SECRET_KEY1 = "QcAw2D1MZ9AMPINT3afDnJrj";
+    private static final String SECRET_ID1 = "rzp_test_8x3rVxWmbwZUmx";
+    private static final String SECRET_KEY1 = "Qe6QEtNEM653LW5gmpsDdZ8G";
 
     private String rzOrderId;
 
@@ -52,8 +52,8 @@ public class PaymentService{
             info.setAmount(orderRequest.getAmount());
             info.setPaymentStatus("Pending");
             info.setUserEmail(orderRequest.getEmailId());
-            info.setBookingId(1);
-
+            info.setBookingId(response.razorpayOrderId);
+            System.out.println(info.toString());
             return paymentDao.save(info);
 
 
@@ -69,11 +69,11 @@ public class PaymentService{
         return client.orders.create(options);
     }
 
-    public Optional<Payment> getPayment(int id) {
+    public Optional<Payment> getPayment(String id) {
         return paymentDao.findById(id);
     }
 
-    public Optional<Payment> updatePayment(int id, String status) {
+    public Optional<Payment> updatePayment(String id, String status) {
 
         Payment updateInfo = paymentDao.findById(id).orElseThrow();
 
@@ -83,7 +83,7 @@ public class PaymentService{
 
         return Optional.ofNullable(updateInfo);
     }
-    public void deletePayment(int id){
+    public void deletePayment(String id){
         paymentDao.deleteById(id);
     }
 }

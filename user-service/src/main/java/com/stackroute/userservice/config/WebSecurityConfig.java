@@ -1,7 +1,7 @@
 package com.stackroute.userservice.config;
 
 import com.stackroute.userservice.filter.JwtFilter;
-import com.stackroute.userservice.service.JwtUserDetailsService;
+import com.stackroute.userservice.service.UserServiceImpl;
 import com.stackroute.userservice.util.AuthEntryPointJwt;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -19,11 +19,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
-public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+public class WebSecurityConfig  extends WebSecurityConfigurerAdapter{
 
 
     @Autowired
-    private JwtUserDetailsService jwtUserDetailsService;
+    private UserServiceImpl jwtUserDetailsService;
 
     @Autowired
     private AuthEntryPointJwt authEntryPointJwt;

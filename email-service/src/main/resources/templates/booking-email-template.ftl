@@ -7,47 +7,40 @@
 <body>
 <table width="100%" border="0" cellspacing="0" cellpadding="0">
   <tr>
-    <td align="center" valign="top" bgcolor="#838383"
+    <td align="center" valign="top"
         style="background-color: #838383;"><br> <br>
       <table width="600" border="0" cellspacing="0" cellpadding="0">
         <tr>
-          <td align="center" valign="top" bgcolor="#d3be6c"
+          <td align="center" valign="top"
               style="background-color: #d3be6c; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #000000; padding: 0px 15px 10px 15px;">
-
-            <div style="font-size: 48px; color:blue;">
+            <div>
+            <div style="font-size: 48px; color:white;">
               <b>Square2Square</b>
             </div>
 
-            <div style="font-size: 24px; color: #555100;">
-              <br> Sending Email using Spring Boot with <b>FreeMarker
-              template !!! <br>
+            <div style="font-size: 32px; color: #000000;">
             </div>
-            <div>
-              <br> Square2square is a real estate platform where we sell plots,flats,villas,etc.<br> at one platform<br>
-              you can find your dream property
-              <br> This website helps you find the properties easily<br>
-              <br>Here our first priority is customer <br> <br>
-              <br> <br>
-              <b>${email.ownerEmailId}</b>
-              <b>${email.customerEmailId}</b>
-              <b>${email.propertyId}</b>
-              <b>${email.buildingName}</b>
-              <b>${email.price}</b>
-              <b>${email.address.propertyNumber}</b>
-              <b>${email.address.city}</b>
-              <b>${email.address.locality}</b>
-              <b>${email.address.state}</b>
-              <b>${email.address.pincode}</b>
-              <b>${email.propertytype}</b>
-              <b>${email.level}</b>
-              <b>${email.areaDetails}</b>
-              <b>${email.area}</b>
-              <b>${email.areaType}</b>
-              <b>${email.status}</b>
-              <b>${email.paymentTransactionId}</b>
-              <b>${email.amountPaid}</b>
+            <div  style="background-color: #d3be6c; text-align:center;">
 
+              <tr> <td><b>Owner Email Id:</b> <b>${email.ownerEmailId}</b></td> </tr>
+              <tr>  <td >  <b>customerEmailId:</b> <b>${email.customerEmailId}</b> </td> </tr>
+              <tr>  <td><b>propertyId:</b>  <b>${email.propertyId}</b> </td> </tr>
+              <tr>  <td><b>buildingName:</b> <b>${email.buildingName}</b> </td> </tr>
+              <tr>  <td><b>price:</b> <b>${email.price}</b> </td> </tr>
+              <tr>  <td><b>propertyNumber:</b> <b>${email.address.propertyNumber}</b> </td> </tr>
+              <tr>  <td><b>city:</b> <b>${email.address.city}</b> </td> </tr>
+              <tr>  <td><b>locality:</b> <b>${email.address.locality}</b> </td> </tr>
+              <tr>  <td><b>state:</b> <b>${email.address.state}</b> </td> </tr>
+              <tr>  <td><b>pincode:</b> <b>${email.address.pincode}</b> </td> </tr>
+              <tr>  <td><b>propertytype:</b> <b>${email.propertytype}</b> </td> </tr>
+              <tr>  <td><b>level:</b> <b>${email.level}</b> </td> </tr>
+              <tr>  <td><b>areaDetails:</b> <b>${email.areaDetails}</b> </td> </tr>
+              <tr>  <td><b>area:</b> <b>${email.area}</b> </td> </tr>
+              <tr>  <td><b>areaType:</b> <b>${email.areaType}</b> </td> </tr>
+              <tr>  <td><b>status:</b> <b>${email.status}</b> </td> </tr>
+              <tr>  <td><b>amountPaid:</b> <b>${email.amountPaid}</b> </td> </tr>
               <br>
+            </div>
             </div>
           </td>
         </tr>

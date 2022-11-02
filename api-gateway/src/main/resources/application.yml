@@ -1,0 +1,72 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: Square2Square_GATEWAY_SERVICE
+
+  main:
+    web-application-type: reactive
+
+  ##GATEWAY CONFIGURATIONS
+  cloud:
+    gateway:
+      routes:
+        ## USER SERVICE
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/user-service/**
+          filters:
+            - RewritePath=/user-service(?<segment>/?.*), $\{segment}
+        ## PROPERTY SERVICE
+        - id: property-service
+          uri: lb://property-service
+          predicates:
+            - Path=/property-service/**
+          filters:
+            - RewritePath=/property-service(?<segment>/?.*), $\{segment}
+        ## OFFER SERVICE
+        - id: offer-service
+          uri: lb://offer-service
+          predicates:
+            - Path=/offer-service/**
+          filters:
+            - RewritePath=/offer-service(?<segment>/?.*), $\{segment}
+        ## SLOT SERVICE
+        - id: slot-service
+          uri: lb://slot-service
+          predicates:
+            - Path=/slot-service/**
+          filters:
+            - RewritePath=/slot-service(?<segment>/?.*), $\{segment}
+        ## PAYMENT SERVICE
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/payment-service/**
+          filters:
+            - RewritePath=/payment-service(?<segment>/?.*), $\{segment}
+        ## BOOKING SERVICE
+        - id: booking-service
+          uri: lb://booking-service
+          predicates:
+            - Path=/booking-service/**
+          filters:
+            - RewritePath=/booking-service(?<segment>/?.*), $\{segment}
+        ## EMAIL SERVICE
+        - id: email-service
+          uri: lb://email-service
+          predicates:
+            - Path=/email-service/**
+          filters:
+            - RewritePath=/email-service(?<segment>/?.*), $\{segment}
+
+
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka
