@@ -12,7 +12,7 @@ spring:
     name: payment-service
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver     #org.postgresql.Driver
-    url: jdbc:mysql://localhost:3306/square2square #jdbc:postgresql://127.0.0.1:5432/square2square
+    url: jdbc:mysql://localhost:3307/square2square #jdbc:postgresql://127.0.0.1:5432/square2square
     username: root   #postgres
     password: root   #root123    #Redmi@765#
   jpa:

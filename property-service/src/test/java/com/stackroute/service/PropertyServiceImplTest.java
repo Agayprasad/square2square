@@ -49,7 +49,7 @@ class PropertyServiceImplTest {
         Property property = new Property();
         property.setAddress(address);
         property.setArea(10.0d);
-        property.setAreaDetails(Property.AreaDetails.square_ft);
+        property.setAreaDetails(Property.AreaDetails.Sq_ft);
         property.setBuildingName("Building Name");
         property.setEmailId("42");
         property.setLevel(1);
@@ -57,7 +57,7 @@ class PropertyServiceImplTest {
         property.setPrice(10.0f);
         property.setPropertyId("42");
         property.setPropertyImages(new ArrayList<>());
-        property.setPropertyType(Property.PropertyType.plot);
+        property.setPropertyType(Property.PropertyType.Plot);
         property.setStatus(Property.Status.booked);
 
         Address address1 = new Address();
@@ -70,7 +70,7 @@ class PropertyServiceImplTest {
         Property property1 = new Property();
         property1.setAddress(address1);
         property1.setArea(10.0d);
-        property1.setAreaDetails(Property.AreaDetails.square_ft);
+        property1.setAreaDetails(Property.AreaDetails.Sq_ft);
         property1.setBuildingName("Building Name");
         property1.setEmailId("42");
         property1.setLevel(1);
@@ -78,7 +78,7 @@ class PropertyServiceImplTest {
         property1.setPrice(10.0f);
         property1.setPropertyId("42");
         property1.setPropertyImages(new ArrayList<>());
-        property1.setPropertyType(Property.PropertyType.plot);
+        property1.setPropertyType(Property.PropertyType.Plot);
         property1.setStatus(Property.Status.booked);
         Optional<Property> ofResult = Optional.of(property1);
         when(propertyServiceRepository.save((Property) any())).thenReturn(property);
@@ -94,7 +94,7 @@ class PropertyServiceImplTest {
         Property property2 = new Property();
         property2.setAddress(address2);
         property2.setArea(10.0d);
-        property2.setAreaDetails(Property.AreaDetails.square_ft);
+        property2.setAreaDetails(Property.AreaDetails.Sq_ft);
         property2.setBuildingName("Building Name");
         property2.setEmailId("42");
         property2.setLevel(1);
@@ -102,7 +102,7 @@ class PropertyServiceImplTest {
         property2.setPrice(10.0f);
         property2.setPropertyId("42");
         property2.setPropertyImages(new ArrayList<>());
-        property2.setPropertyType(Property.PropertyType.plot);
+        property2.setPropertyType(Property.PropertyType.Plot);
         property2.setStatus(Property.Status.booked);
         assertThrows(PropertyAlreadyExistsException.class, () -> propertyServiceImpl.addProperty(property2));
         verify(propertyServiceRepository).findByBuildingName((String) any());
@@ -123,7 +123,7 @@ class PropertyServiceImplTest {
         Property property = new Property();
         property.setAddress(address);
         property.setArea(10.0d);
-        property.setAreaDetails(Property.AreaDetails.square_ft);
+        property.setAreaDetails(Property.AreaDetails.Sq_ft);
         property.setBuildingName("Building Name");
         property.setEmailId("42");
         property.setLevel(1);
@@ -131,7 +131,7 @@ class PropertyServiceImplTest {
         property.setPrice(10.0f);
         property.setPropertyId("42");
         property.setPropertyImages(new ArrayList<>());
-        property.setPropertyType(Property.PropertyType.plot);
+        property.setPropertyType(Property.PropertyType.Plot);
         property.setStatus(Property.Status.booked);
         when(propertyServiceRepository.save((Property) any())).thenReturn(property);
         when(propertyServiceRepository.findByBuildingName((String) any())).thenReturn(Optional.empty());
@@ -146,7 +146,7 @@ class PropertyServiceImplTest {
         Property property1 = new Property();
         property1.setAddress(address1);
         property1.setArea(10.0d);
-        property1.setAreaDetails(Property.AreaDetails.square_ft);
+        property1.setAreaDetails(Property.AreaDetails.Sq_ft);
         property1.setBuildingName("Building Name");
         property1.setEmailId("42");
         property1.setLevel(1);
@@ -154,7 +154,7 @@ class PropertyServiceImplTest {
         property1.setPrice(10.0f);
         property1.setPropertyId("42");
         property1.setPropertyImages(new ArrayList<>());
-        property1.setPropertyType(Property.PropertyType.plot);
+        property1.setPropertyType(Property.PropertyType.Plot);
         property1.setStatus(Property.Status.booked);
         assertSame(property, propertyServiceImpl.addProperty(property1));
         verify(propertyServiceRepository).save((Property) any());
@@ -186,7 +186,7 @@ class PropertyServiceImplTest {
         Property property = new Property();
         property.setAddress(address);
         property.setArea(10.0d);
-        property.setAreaDetails(Property.AreaDetails.square_ft);
+        property.setAreaDetails(Property.AreaDetails.Sq_ft);
         property.setBuildingName("Building Name");
         property.setEmailId("42");
         property.setLevel(1);
@@ -194,7 +194,7 @@ class PropertyServiceImplTest {
         property.setPrice(10.0f);
         property.setPropertyId("42");
         property.setPropertyImages(new ArrayList<>());
-        property.setPropertyType(Property.PropertyType.plot);
+        property.setPropertyType(Property.PropertyType.Plot);
         property.setStatus(Property.Status.booked);
 
         ArrayList<Property> propertyList = new ArrayList<>();
@@ -219,7 +219,7 @@ class PropertyServiceImplTest {
         Property property = new Property();
         property.setAddress(address);
         property.setArea(10.0d);
-        property.setAreaDetails(Property.AreaDetails.square_ft);
+        property.setAreaDetails(Property.AreaDetails.Sq_ft);
         property.setBuildingName("Building Name");
         property.setEmailId("42");
         property.setLevel(1);
@@ -227,7 +227,7 @@ class PropertyServiceImplTest {
         property.setPrice(10.0f);
         property.setPropertyId("42");
         property.setPropertyImages(new ArrayList<>());
-        property.setPropertyType(Property.PropertyType.plot);
+        property.setPropertyType(Property.PropertyType.Plot);
         property.setStatus(Property.Status.booked);
 
         Address address1 = new Address();
@@ -240,7 +240,7 @@ class PropertyServiceImplTest {
         Property property1 = new Property();
         property1.setAddress(address1);
         property1.setArea(10.0d);
-        property1.setAreaDetails(Property.AreaDetails.square_ft);
+        property1.setAreaDetails(Property.AreaDetails.Sq_ft);
         property1.setBuildingName("Building Name");
         property1.setEmailId("42");
         property1.setLevel(59);
@@ -248,7 +248,7 @@ class PropertyServiceImplTest {
         property1.setPrice(10.0f);
         property1.setPropertyId("42");
         property1.setPropertyImages(new ArrayList<>());
-        property1.setPropertyType(Property.PropertyType.plot);
+        property1.setPropertyType(Property.PropertyType.Plot);
         property1.setStatus(Property.Status.booked);
 
         ArrayList<Property> propertyList = new ArrayList<>();
@@ -351,7 +351,7 @@ class PropertyServiceImplTest {
         Property property = new Property();
         property.setAddress(address);
         property.setArea(10.0d);
-        property.setAreaDetails(Property.AreaDetails.square_ft);
+        property.setAreaDetails(Property.AreaDetails.Sq_ft);
         property.setBuildingName("Building Name");
         property.setEmailId("42");
         property.setLevel(1);
@@ -359,7 +359,7 @@ class PropertyServiceImplTest {
         property.setPrice(10.0f);
         property.setPropertyId("42");
         property.setPropertyImages(new ArrayList<>());
-        property.setPropertyType(Property.PropertyType.plot);
+        property.setPropertyType(Property.PropertyType.Plot);
         property.setStatus(Property.Status.booked);
         Optional<Property> ofResult = Optional.of(property);
         when(propertyServiceRepository.findById((String) any())).thenReturn(ofResult);
@@ -402,7 +402,7 @@ class PropertyServiceImplTest {
         Property property = new Property();
         property.setAddress(address);
         property.setArea(10.0d);
-        property.setAreaDetails(Property.AreaDetails.square_ft);
+        property.setAreaDetails(Property.AreaDetails.Sq_ft);
         property.setBuildingName("Building Name");
         property.setEmailId("42");
         property.setLevel(1);
@@ -410,7 +410,7 @@ class PropertyServiceImplTest {
         property.setPrice(10.0f);
         property.setPropertyId("42");
         property.setPropertyImages(new ArrayList<>());
-        property.setPropertyType(Property.PropertyType.plot);
+        property.setPropertyType(Property.PropertyType.Plot);
         property.setStatus(Property.Status.booked);
         Optional<Property> ofResult = Optional.of(property);
         doNothing().when(propertyServiceRepository).deleteById((String) any());
@@ -446,7 +446,7 @@ class PropertyServiceImplTest {
         Property property = new Property();
         property.setAddress(address);
         property.setArea(10.0d);
-        property.setAreaDetails(Property.AreaDetails.square_ft);
+        property.setAreaDetails(Property.AreaDetails.Sq_ft);
         property.setBuildingName("Building Name");
         property.setEmailId("42");
         property.setLevel(1);
@@ -455,7 +455,7 @@ class PropertyServiceImplTest {
         property.setPropertyId("42");
         ArrayList<String> stringList = new ArrayList<>();
         property.setPropertyImages(stringList);
-        property.setPropertyType(Property.PropertyType.plot);
+        property.setPropertyType(Property.PropertyType.Plot);
         property.setStatus(Property.Status.booked);
         when(propertyServiceRepository.save((Property) any())).thenReturn(property);
 
@@ -469,7 +469,7 @@ class PropertyServiceImplTest {
         Property property1 = new Property();
         property1.setAddress(address1);
         property1.setArea(10.0d);
-        property1.setAreaDetails(Property.AreaDetails.square_ft);
+        property1.setAreaDetails(Property.AreaDetails.Sq_ft);
         property1.setBuildingName("Building Name");
         property1.setEmailId("42");
         property1.setLevel(1);
@@ -477,7 +477,7 @@ class PropertyServiceImplTest {
         property1.setPrice(10.0f);
         property1.setPropertyId("42");
         property1.setPropertyImages(new ArrayList<>());
-        property1.setPropertyType(Property.PropertyType.plot);
+        property1.setPropertyType(Property.PropertyType.Plot);
         property1.setStatus(Property.Status.booked);
         propertyServiceImpl.updateProperty(property1);
         verify(propertyServiceRepository).save((Property) any());
@@ -489,8 +489,8 @@ class PropertyServiceImplTest {
         assertEquals("42", property1.getPropertyId());
         assertEquals("42", property1.getEmailId());
         assertEquals(stringList, property1.getPropertyImages());
-        assertEquals(Property.PropertyType.plot, property1.getPropertyType());
-        assertEquals(Property.AreaDetails.square_ft, property1.getAreaDetails());
+        assertEquals(Property.PropertyType.Plot, property1.getPropertyType());
+        assertEquals(Property.AreaDetails.Sq_ft, property1.getAreaDetails());
         assertEquals(1, property1.getLevel());
         assertEquals(1000, property1.getNumberOfRooms());
     }
@@ -520,7 +520,7 @@ class PropertyServiceImplTest {
         Property property = new Property();
         property.setAddress(address);
         property.setArea(10.0d);
-        property.setAreaDetails(Property.AreaDetails.square_ft);
+        property.setAreaDetails(Property.AreaDetails.Sq_ft);
         property.setBuildingName("No properties found in given location");
         property.setEmailId("42");
         property.setLevel(1);
@@ -528,7 +528,7 @@ class PropertyServiceImplTest {
         property.setPrice(10.0f);
         property.setPropertyId("42");
         property.setPropertyImages(new ArrayList<>());
-        property.setPropertyType(Property.PropertyType.plot);
+        property.setPropertyType(Property.PropertyType.Plot);
         property.setStatus(Property.Status.booked);
 
         ArrayList<Property> propertyList = new ArrayList<>();

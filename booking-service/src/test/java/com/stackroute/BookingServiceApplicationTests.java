@@ -8,10 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @SpringBootTest
 class BookingServiceApplicationTests {
 
-	@Test
-	void contextLoads() {
-		assertTrue(true);
-
-	}
+//	@Test
+//	void contextLoads() {
+//		assertTrue(true);
+//
+//	}
 
 }

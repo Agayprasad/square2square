@@ -52,7 +52,7 @@ class PropertyControllerTest {
         Property property = new Property();
         property.setAddress(address);
         property.setArea(10.0d);
-        property.setAreaDetails(Property.AreaDetails.square_ft);
+        property.setAreaDetails(Property.AreaDetails.Sq_ft);
         property.setBuildingName("Building Name");
         property.setEmailId("42");
         property.setLevel(1);
@@ -60,7 +60,7 @@ class PropertyControllerTest {
         property.setPrice(10.0f);
         property.setPropertyId("42");
         property.setPropertyImages(new ArrayList<>());
-        property.setPropertyType(Property.PropertyType.plot);
+        property.setPropertyType(Property.PropertyType.Plot);
         property.setStatus(Property.Status.booked);
         when(propertyServiceImpl.addProperty((Property) any())).thenReturn(property);
 
@@ -74,7 +74,7 @@ class PropertyControllerTest {
         Property property1 = new Property();
         property1.setAddress(address1);
         property1.setArea(10.0d);
-        property1.setAreaDetails(Property.AreaDetails.square_ft);
+        property1.setAreaDetails(Property.AreaDetails.Sq_ft);
         property1.setBuildingName("Building Name");
         property1.setEmailId("42");
         property1.setLevel(1);
@@ -82,7 +82,7 @@ class PropertyControllerTest {
         property1.setPrice(10.0f);
         property1.setPropertyId("42");
         property1.setPropertyImages(new ArrayList<>());
-        property1.setPropertyType(Property.PropertyType.plot);
+        property1.setPropertyType(Property.PropertyType.Plot);
         property1.setStatus(Property.Status.booked);
         String content = (new ObjectMapper()).writeValueAsString(property1);
         MockHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders.post("/api/v2/add")
@@ -95,8 +95,8 @@ class PropertyControllerTest {
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json"))
                 .andExpect(MockMvcResultMatchers.content()
                         .string(
-                                "{\"propertyId\":\"42\",\"emailId\":\"42\",\"buildingName\":\"Building Name\",\"price\":10.0,\"propertyType\":\"plot\","
-                                        + "\"numberOfRooms\":1000,\"level\":1,\"areaDetails\":\"square_ft\",\"status\":\"booked\",\"area\":10.0,\"propertyImages"
+                                "{\"propertyId\":\"42\",\"emailId\":\"42\",\"buildingName\":\"Building Name\",\"price\":10.0,\"propertyType\":\"Plot\","
+                                        + "\"numberOfRooms\":1000,\"level\":1,\"areaDetails\":\"Sq_ft\",\"status\":\"booked\",\"area\":10.0,\"propertyImages"
                                         + "\":[],\"address\":{\"propertyNumber\":\"42\",\"city\":\"Oxford\",\"locality\":\"Locality\",\"state\":\"MD\",\"pincode\":"
                                         + "\"Pincode\"}}"));
     }
@@ -119,7 +119,7 @@ class PropertyControllerTest {
         Property property = new Property();
         property.setAddress(address);
         property.setArea(10.0d);
-        property.setAreaDetails(Property.AreaDetails.square_ft);
+        property.setAreaDetails(Property.AreaDetails.Sq_ft);
         property.setBuildingName("Building Name");
         property.setEmailId("42");
         property.setLevel(1);
@@ -127,7 +127,7 @@ class PropertyControllerTest {
         property.setPrice(10.0f);
         property.setPropertyId("42");
         property.setPropertyImages(new ArrayList<>());
-        property.setPropertyType(Property.PropertyType.plot);
+        property.setPropertyType(Property.PropertyType.Plot);
         property.setStatus(Property.Status.booked);
         String content = (new ObjectMapper()).writeValueAsString(property);
         MockHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders.post("/api/v2/add")
@@ -158,7 +158,7 @@ class PropertyControllerTest {
         Property property = new Property();
         property.setAddress(address);
         property.setArea(10.0d);
-        property.setAreaDetails(Property.AreaDetails.square_ft);
+        property.setAreaDetails(Property.AreaDetails.Sq_ft);
         property.setBuildingName("Building Name");
         property.setEmailId("42");
         property.setLevel(1);
@@ -166,7 +166,7 @@ class PropertyControllerTest {
         property.setPrice(10.0f);
         property.setPropertyId("42");
         property.setPropertyImages(new ArrayList<>());
-        property.setPropertyType(Property.PropertyType.plot);
+        property.setPropertyType(Property.PropertyType.Plot);
         property.setStatus(Property.Status.booked);
         String content = (new ObjectMapper()).writeValueAsString(property);
         MockHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders.put("/api/v2/update")
@@ -179,8 +179,8 @@ class PropertyControllerTest {
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json"))
                 .andExpect(MockMvcResultMatchers.content()
                         .string(
-                                "{\"propertyId\":\"42\",\"emailId\":\"42\",\"buildingName\":\"Building Name\",\"price\":10.0,\"propertyType\":\"plot\","
-                                        + "\"numberOfRooms\":1000,\"level\":1,\"areaDetails\":\"square_ft\",\"status\":\"booked\",\"area\":10.0,\"propertyImages"
+                                "{\"propertyId\":\"42\",\"emailId\":\"42\",\"buildingName\":\"Building Name\",\"price\":10.0,\"propertyType\":\"Plot\","
+                                        + "\"numberOfRooms\":1000,\"level\":1,\"areaDetails\":\"Sq_ft\",\"status\":\"booked\",\"area\":10.0,\"propertyImages"
                                         + "\":[],\"address\":{\"propertyNumber\":\"42\",\"city\":\"Oxford\",\"locality\":\"Locality\",\"state\":\"MD\",\"pincode\":"
                                         + "\"Pincode\"}}"));
     }
@@ -362,7 +362,7 @@ class PropertyControllerTest {
         Property property = new Property();
         property.setAddress(address);
         property.setArea(10.0d);
-        property.setAreaDetails(Property.AreaDetails.square_ft);
+        property.setAreaDetails(Property.AreaDetails.Sq_ft);
         property.setBuildingName("Building Name");
         property.setEmailId("42");
         property.setLevel(1);
@@ -370,7 +370,7 @@ class PropertyControllerTest {
         property.setPrice(10.0f);
         property.setPropertyId("42");
         property.setPropertyImages(new ArrayList<>());
-        property.setPropertyType(Property.PropertyType.plot);
+        property.setPropertyType(Property.PropertyType.Plot);
         property.setStatus(Property.Status.booked);
         when(propertyServiceImpl.findPropertyById((String) any())).thenReturn(property);
         MockHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders.get("/api/v2/findbyid/{id}", "42");
@@ -381,8 +381,8 @@ class PropertyControllerTest {
                 .andExpect(MockMvcResultMatchers.content().contentType("application/json"))
                 .andExpect(MockMvcResultMatchers.content()
                         .string(
-                                "{\"propertyId\":\"42\",\"emailId\":\"42\",\"buildingName\":\"Building Name\",\"price\":10.0,\"propertyType\":\"plot\","
-                                        + "\"numberOfRooms\":1000,\"level\":1,\"areaDetails\":\"square_ft\",\"status\":\"booked\",\"area\":10.0,\"propertyImages"
+                                "{\"propertyId\":\"42\",\"emailId\":\"42\",\"buildingName\":\"Building Name\",\"price\":10.0,\"propertyType\":\"Plot\","
+                                        + "\"numberOfRooms\":1000,\"level\":1,\"areaDetails\":\"Sq_ft\",\"status\":\"booked\",\"area\":10.0,\"propertyImages"
                                         + "\":[],\"address\":{\"propertyNumber\":\"42\",\"city\":\"Oxford\",\"locality\":\"Locality\",\"state\":\"MD\",\"pincode\":"
                                         + "\"Pincode\"}}"));
     }

@@ -1,3 +1,3 @@
-FROM openjdk:11-jre-slim
+FROM eclipse-temurin:11-jre-jammy
 ADD target/user-service-0.0.1-SNAPSHOT.jar user-service-0.0.1-SNAPSHOT.jar
 ENTRYPOINT ["java","-jar","/user-service-0.0.1-SNAPSHOT.jar"]
